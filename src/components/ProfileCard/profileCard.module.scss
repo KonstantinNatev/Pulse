@@ -1,0 +1,48 @@
+@use "../../styles/variables" as v;
+
+.sidebar {
+  background: v.$white;
+  border-radius: v.$border-radius-md;
+  width: 240px;
+  overflow: hidden;
+
+  .profileInfo {
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    border-bottom: 1px solid v.$border-color;
+
+    .editBtn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: none;
+      color: v.$text-muted;
+    }
+
+    .avatar {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      margin-bottom: 10px;
+    }
+
+    h3 { font-size: 0.9rem; margin: 0; }
+    p { font-size: 0.75rem; color: v.$text-muted; margin: 5px 0 0; }
+  }
+
+  .stats {
+    display: flex;
+    .statItem {
+      flex: 1;
+      padding: 1rem 0;
+      text-align: center;
+      &:first-child { border-right: 1px solid v.$border-color; }
+
+      strong { display: block; font-size: 1rem; }
+      span { font-size: 0.65rem; color: v.$text-muted; text-transform: uppercase; }
+    }
+  }
+}
