@@ -1,10 +1,49 @@
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { Mail, Lock,  ArrowLeft, Eye } from 'lucide-react';
 import { Button } from '../../components/Button/Button';
 import styles from './register.module.scss';
 import logo from '../../assets/logo.svg';
+import { useState, type ChangeEvent, type FormEvent } from 'react';
+import { registerUser } from '../../services/auth.service';
 
 export const Register = () => {
+  const navigate = useNavigate();
+  const [formData, setFormData] = useState({
+    email: '',
+    password: '',
+    first_name: '',
+    last_name: '',
+    jobTitle: '',
+    company: ''
+  });
+
+  const [error, setError] = useState<string | null>(null);
+  const [isLoading, setIsLoading] = useState(false);
+
+  const handleChange = (e: ChangeEvent<HTMLInputElement>) => {
+    const { name, value } = e.target;
+    setFormData(prev => ({ ...prev, [name]: value }));
+  };
+
+  const handleSubmit = async (e: FormEvent) => {
+    e.preventDefault();
+    setError(null);
+    setIsLoading(true);
+
+    try {
+      const response = await registerUser(formData);
+      console.log('Registration successful:', response.message);
+      
+      navigate('/feed'); 
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    } catch (err: any) {
+      setError(err);
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+
   return (
     <div className={styles.registerContainer}>
       <header className={styles.header}>
@@ -18,37 +57,83 @@ export const Register = () => {
 
         <h2 className={styles.title}>Create an account</h2>
 
-        <form className={styles.form} onSubmit={(e) => e.preventDefault()}>
+        {error && <p className={styles.errorMessage}>{error}</p>}
+
+        <form className={styles.form} onSubmit={handleSubmit}>
           <div className={styles.inputGroup}>
             <Mail className={styles.icon} size={20} />
-            <input type="email" placeholder="Email" />
+            <input 
+              type="email" 
+              name="email"
+              placeholder="Email" 
+              value={formData.email}
+              onChange={handleChange}
+              required
+            />
           </div>
 
           <div className={styles.inputGroup}>
             <Lock className={styles.icon} size={20} />
-            <input type="password" placeholder="Password" />
+            <input 
+              type="password" 
+              name="password"
+              placeholder="Password" 
+              value={formData.password}
+              onChange={handleChange}
+              required
+            />
             <Eye className={styles.eyeIcon} size={20} />
           </div>
 
           <div className={styles.row}>
             <div className={styles.inputGroup}>
-              <input type="text" placeholder="First name" />
+              <input 
+                type="text" 
+                name="first_name"
+                placeholder="First name" 
+                value={formData.first_name}
+                onChange={handleChange}
+                required
+              />
             </div>
             <div className={styles.inputGroup}>
-              <input type="text" placeholder="Last name" />
+              <input 
+                type="text" 
+                name="last_name"
+                placeholder="Last name" 
+                value={formData.last_name}
+                onChange={handleChange}
+                required
+              />
             </div>
           </div>
 
           <div className={styles.inputGroup}>
-            <input type="text" placeholder="Position" />
+            <input 
+              type="text" 
+              name="jobTitle"
+              placeholder="Position" 
+              value={formData.jobTitle}
+              onChange={handleChange}
+            />
           </div>
 
           <div className={styles.inputGroup}>
-            <input type="text" placeholder="Company" />
+            <input 
+              type="text" 
+              name="company"
+              placeholder="Company" 
+              value={formData.company}
+              onChange={handleChange}
+            />
           </div>
 
           <div className={styles.actionRow}>
-            <Button text="Register" variant="primary" type="submit" />
+            <Button 
+              text={isLoading ? "Registering..." : "Register"} 
+              variant="primary" 
+              type="submit" 
+            />
           </div>
         </form>
       </div>
