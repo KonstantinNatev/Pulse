@@ -1,0 +1,44 @@
+@use "../../styles/variables" as v;
+
+%btn-base {
+  padding: 10px 25px;
+  font-size: 1rem;
+  font-weight: 600;
+  border-radius: v.$border-radius-sm;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  min-width: 120px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.primary {
+  @extend %btn-base;
+  background-color: v.$primary-orange;
+  color: v.$white;
+  border: none;
+
+  &:hover {
+    background-color: v.$primary-orange-hover;
+  }
+
+  &:active {
+    transform: scale(0.98);
+  }
+}
+
+.secondary {
+  @extend %btn-base;
+  background-color: #E5E5E5;
+  color: v.$primary-orange;
+  border: 2px solid v.$primary-orange;
+
+  &:hover {
+    background-color: v.$white;
+  }
+
+  &:active {
+    transform: scale(0.98);
+  }
+}

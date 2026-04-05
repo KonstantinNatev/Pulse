@@ -1,0 +1,94 @@
+@use "../../styles/variables" as v;
+
+.loginContainer {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+
+  .header {
+    height: 70px;
+    display: flex;
+    align-items: center;
+    padding: 0 1rem;
+    .logo { height: 32px; }
+  }
+
+  .formWrapper {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 1rem;
+
+    .backButton {
+      align-self: flex-start;
+      margin-left: 20%;
+      color: v.$text-main;
+      margin-bottom: 0.5rem;
+    }
+
+    .welcomeSection {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-bottom: 2rem;
+
+      .avatarIcon {
+        margin-bottom: 0.5rem;
+      }
+
+      .title {
+        font-size: 1.5rem;
+        font-weight: 600;
+        color: v.$text-main;
+      }
+    }
+
+    .form {
+      width: 100%;
+      max-width: 450px;
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+
+      .inputGroup {
+        position: relative;
+        display: flex;
+        align-items: center;
+
+        .icon {
+          position: absolute;
+          left: 15px;
+          color: v.$text-muted;
+        }
+
+        .eyeIcon {
+          position: absolute;
+          right: 15px;
+          color: v.$text-muted;
+          cursor: pointer;
+        }
+
+        input {
+          width: 100%;
+          padding: 14px 15px;
+          padding-left: 45px;
+          background-color: v.$input-bg;
+          border: none;
+          border-radius: v.$border-radius-sm;
+          font-family: inherit;
+
+          &:focus {
+            outline: 1px solid v.$primary-orange;
+          }
+        }
+      }
+
+      .actionRow {
+        display: flex;
+        justify-content: flex-end;
+        margin-top: 0.5rem;
+      }
+    }
+  }
+}

@@ -1,0 +1,80 @@
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.modal {
+  background: white;
+  width: 500px;
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+    h2 { font-size: 1.25rem; margin: 0; }
+    .closeIcon { cursor: pointer; color: #666; }
+  }
+}
+
+.avatarSection {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 24px;
+
+  .avatarWrapper {
+    position: relative;
+    cursor: pointer;
+    img { width: 80px; height: 80px; border-radius: 50%; object-fit: cover; }
+    .cameraBadge {
+      position: absolute; bottom: 0; right: 0;
+      background: white; padding: 4px; border-radius: 50%;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.2); font-size: 12px;
+    }
+  }
+}
+
+.row {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.field {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 16px;
+
+  label { font-size: 0.85rem; font-weight: 600; margin-bottom: 4px; color: #333; }
+  input {
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    background: #f9f9f9;
+    &:focus { outline: none; border-color: #ff8c00; }
+  }
+}
+
+.footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 24px;
+
+  .cancelBtn {
+    background: none; border: none; color: #666; cursor: pointer;
+    &:hover { text-decoration: underline; }
+  }
+}
