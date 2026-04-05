@@ -5,18 +5,26 @@ import { Welcome } from './components/Welcome/Welcome';
 import { Register } from './components/Register/Register';
 import { Login } from './components/Login/Login';
 import { Feed } from './components/Feed/Feed';
+import { ProtectedRoute } from './components/ProtectedRoute/ProtectedRoute';
+import { NotFound } from './components/NotFound/NotFound';
 
 function App() {
-
   return (
     <BrowserRouter>
       <Routes>
         <Route element={<Layout />}>
+         <Route path="/" element={<Navigate to="/welcome" replace />} />
          <Route path="/welcome" element={<Welcome />} />
           <Route path="/register" element={<Register />} />
           <Route path="/login" element={<Login />} />
-          <Route path="/feed" element={<Feed />} />
-          <Route path="*" element={<Navigate to="/" />} />
+
+          {/* Protected Routes */}
+          <Route element={<ProtectedRoute />}>
+              <Route path="/feed" element={<Feed />} />
+          </Route>
+
+          {/* Not Found Routes */}
+          <Route path="*" element={<NotFound />} />
         </Route>
       </Routes>
     </BrowserRouter>

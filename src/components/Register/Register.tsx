@@ -2,7 +2,6 @@ import { Link, useNavigate } from 'react-router-dom';
 import { Mail, Lock,  ArrowLeft, Eye } from 'lucide-react';
 import { Button } from '../../components/Button/Button';
 import styles from './register.module.scss';
-import logo from '../../assets/logo.svg';
 import { useState, type ChangeEvent, type FormEvent } from 'react';
 import { registerUser } from '../../services/auth.service';
 
@@ -46,10 +45,6 @@ export const Register = () => {
 
   return (
     <div className={styles.registerContainer}>
-      <header className={styles.header}>
-        <img src={logo} alt="sharebook" className={styles.logo} />
-      </header>
-
       <div className={styles.formWrapper}>
         <Link to="/" className={styles.backButton}>
           <ArrowLeft size={24} />

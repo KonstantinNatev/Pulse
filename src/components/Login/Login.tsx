@@ -2,7 +2,6 @@ import { Link, useNavigate } from 'react-router-dom';
 import { Mail, Lock, ArrowLeft, Eye, UserCircle2 } from 'lucide-react';
 import { Button } from '../../components/Button/Button';
 import styles from './login.module.scss';
-import logo from '../../assets/logo.svg';
 import { loginUser } from '../../services/auth.service';
 import { useState, type ChangeEvent, type FormEvent } from 'react';
 
@@ -46,10 +45,6 @@ export const Login = () => {
 
   return (
     <div className={styles.loginContainer}>
-      <header className={styles.header}>
-        <img src={logo} alt="sharebook" className={styles.logo} />
-      </header>
-
       <div className={styles.formWrapper}>
         <Link to="/" className={styles.backButton}>
           <ArrowLeft size={24} />
