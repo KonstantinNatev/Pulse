@@ -3,19 +3,25 @@ import styles from './layout.module.scss';
 import topRectangle from '../../assets/top-rectangle.svg'
 import bottomRectangle from '../../assets/bottom-rectangle.svg';
 import { ChevronDown, LogOut, UserCircle } from 'lucide-react';
-import { useState } from 'react';
+import { useContext, useState } from 'react';
 import { logout } from '../../services/auth.service';
+import { AuthContext } from '../../context/AuthContext';
+import { EditProfileModal } from '../EditProfileModal/EditProfileModal';
 
 export const Layout = () => {
+  const { user, setUser, isEditModalOpen, setIsEditModalOpen, refreshUser } = useContext(AuthContext);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const navigate = useNavigate();
 
   const handleLogout = () => {
-    logout();
-    navigate('/login');
+    try {
+      logout();
+      setUser(null);
+      navigate('/login');
+    } catch (error) {
+      console.error("Logout failed:", error);
+    }
   };
-
-  const token = localStorage.getItem("token");
 
   return (
     <div className={styles.wrapper}>
@@ -24,7 +30,7 @@ export const Layout = () => {
           <div className={styles.logo} onClick={() => navigate('/feed')}>
             <span className={styles.orangeText}>share</span>book
           </div>
-          {token && (
+          {user && (
             <div className={styles.userSection}>
               <div 
                 className={styles.profileTrigger} 
@@ -32,7 +38,7 @@ export const Layout = () => {
               >
                 <ChevronDown size={16} className={isMenuOpen ? styles.rotate : ''} />
                 <img 
-                  src={"https://via.placeholder.com/32"} 
+                  src={user.profile.avatar} 
                   alt="Profile" 
                   className={styles.avatar} 
                 />
@@ -40,7 +46,7 @@ export const Layout = () => {
 
               {isMenuOpen && (
                 <div className={styles.dropdown}>
-                  <button onClick={() => { navigate('/profile'); setIsMenuOpen(false); }}>
+                  <button onClick={() => { setIsEditModalOpen(true); setIsMenuOpen(false); }}>
                     Edit profile <UserCircle size={16} />
                   </button>
                   <button onClick={handleLogout} className={styles.logoutBtn}>
@@ -63,6 +69,14 @@ export const Layout = () => {
       <footer className={styles.footer}>
         Copyright 2026 Waracle Ltd. All rights reserved. No part of this site may be reproduced without our written permission.
       </footer>
+
+      {isEditModalOpen && user && (
+        <EditProfileModal 
+          user={user} 
+          onClose={() => setIsEditModalOpen(false)} 
+          onUpdate={refreshUser} 
+        />
+      )}
     </div>
   );
 };

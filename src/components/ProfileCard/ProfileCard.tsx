@@ -1,25 +1,18 @@
-import { useEffect, useState } from 'react';
+import { useContext, useEffect, useState } from 'react';
 import styles from './profileCard.module.scss';
 import { Pencil } from 'lucide-react';
 import { getUserStats } from '../../services/posts.service';
-import type { User } from '../../types/users';
-import { getUser } from '../../services/users.services';
-import { EditProfileModal } from '../EditProfileModal/EditProfileModal';
+import { AuthContext } from '../../context/AuthContext';
 
 export const ProfileCard = () => {
-  const [user, setUser] = useState<User>();
+  const { user, setIsEditModalOpen } = useContext(AuthContext);
   const [postCount, setPostCount] = useState<number>(0);
   const [likeCount, setLikeCount] = useState<number>(0);
   const [isLoading, setIsLoading] = useState(true);
-  const [isModalOpen, setIsModalOpen] = useState(false);
   const fetchData = async () => {
     try {
-      const [userData, statsData] = await Promise.all([
-        getUser(),
-        getUserStats()
-      ]);
+      const statsData = await getUserStats();
   
-      setUser(userData);
       setPostCount(statsData.postCount);
       setLikeCount(statsData.likeCount);
     } catch (error) {
@@ -29,12 +22,7 @@ export const ProfileCard = () => {
     }
   };
 
-  const handleUpdate = () => {
-    fetchData(); 
-  };
-
   useEffect(() => {
-
     fetchData();
   }, []);
 
@@ -45,12 +33,12 @@ export const ProfileCard = () => {
   return (
     <aside className={styles.sidebar}>
       <div className={styles.profileInfo}>
-        <button className={styles.editBtn} onClick={() => setIsModalOpen(true)}>
+        <button className={styles.editBtn} onClick={() => setIsEditModalOpen(true)}>
           <Pencil size={14} />
         </button>
         <img 
           src={user.profile?.avatar || "https://via.placeholder.com/60"} 
-          alt="Avatar" 
+          alt="Avatar"
           className={styles.avatar} 
         />
         <h3>{`${user.first_name} ${user.last_name}`}</h3>
@@ -70,14 +58,6 @@ export const ProfileCard = () => {
           <span>Posts</span>
         </div>
       </div>
-
-      {isModalOpen && user && (
-        <EditProfileModal 
-          user={user} 
-          onClose={() => setIsModalOpen(false)} 
-          onUpdate={handleUpdate} 
-        />
-      )}
     </aside>
   );
 };

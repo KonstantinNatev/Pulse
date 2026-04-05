@@ -1,7 +1,7 @@
 export interface UserProfile {
   jobTitle: string;
   company: string;
-  avatar: string | null;
+  avatar: string;
 }
 
 export interface User {
@@ -11,7 +11,7 @@ export interface User {
   last_name: string;
   createdAt: string;
   updatedAt: string;
-  profile: UserProfile | null;
+  profile: UserProfile;
 }
 
 export interface UpdateUserData {
