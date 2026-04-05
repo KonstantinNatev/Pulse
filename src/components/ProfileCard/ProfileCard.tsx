@@ -1,7 +1,22 @@
+import { useEffect, useState } from 'react';
 import styles from './profileCard.module.scss';
 import { Pencil } from 'lucide-react';
+import { getUserStats } from '../../services/posts.service';
 
 export const ProfileCard = () => {
+  const [postCount, setPostCount] = useState<number>(0);
+  const [likeCount, setLikeCount] = useState<number>(0);
+  useEffect(() => {
+    const fetchStats = async () => {
+      const data = await getUserStats();
+      console.log("data", data);
+      
+      setPostCount(data.postCount);
+      setLikeCount(data.likeCount);
+    }
+
+    fetchStats();
+  }, [])
   return (
     <aside className={styles.sidebar}>
       <div className={styles.profileInfo}>
@@ -12,11 +27,11 @@ export const ProfileCard = () => {
       </div>
       <div className={styles.stats}>
         <div className={styles.statItem}>
-          <strong>210</strong>
+          <strong>{likeCount}</strong>
           <span>Received Likes</span>
         </div>
         <div className={styles.statItem}>
-          <strong>4</strong>
+          <strong>{postCount}</strong>
           <span>Posts</span>
         </div>
       </div>
