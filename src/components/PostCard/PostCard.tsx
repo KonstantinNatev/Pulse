@@ -1,24 +1,59 @@
+import { useState } from 'react';
+import { dislikePost, likePost } from '../../services/posts.service';
+import type { Post } from '../../types/posts';
 import styles from './postCard.module.scss';
 import { ThumbsUp } from 'lucide-react';
 
-export const PostCard = () => {
+interface PostCardProps {
+  post: Post;
+}
+
+export const PostCard = ({ post }: PostCardProps) =>{
+  const [isLiked, setIsLiked] = useState(post.isLiked);
+  const [likesCount, setLikesCount] = useState(post.likesCount);
+
+  const handleLikeClick = async () => {
+    try {
+      if (isLiked) {
+        await dislikePost(post.id);
+        setLikesCount(prev => prev - 1);
+        setIsLiked(false);
+      } else {
+        await likePost(post.id);
+        setLikesCount(prev => prev + 1);
+        setIsLiked(true);
+      }
+    } catch (error) {
+      console.error("Action failed:", error);
+    }
+  };
+
   return (
     <article className={styles.card}>
       <div className={styles.header}>
-        <img src="https://via.placeholder.com/40" alt="User" />
+        <img 
+          src={post.author.profile?.avatar || "https://via.placeholder.com/40"} 
+          alt="User" 
+        />
         <div className={styles.meta}>
-          <h4>Daniel Goshev</h4>
-          <p>Software Developer, Waracle <span>• 20 minutes ago</span></p>
+          <h4>{`${post.author.first_name} ${post.author.last_name}`}</h4>
+          <p>
+            {post.author.profile?.jobTitle}, {post.author.profile?.company} 
+            <span> • {post.createdAt}</span>
+          </p>
         </div>
       </div>
       <div className={styles.body}>
-        <p>Despite our total project numbers only increasing by 2% compared to last month...</p>
-        <button className={styles.seeMore}>...see more</button>
+        <p>{post.content}</p>
       </div>
       <div className={styles.footer}>
-        <div className={styles.likes}>
-          <ThumbsUp size={16} />
-          <span>4</span>
+        <div 
+          className={`${styles.likes} ${isLiked ? styles.active : ''}`} 
+          onClick={handleLikeClick}
+          style={{ cursor: 'pointer' }}
+        >
+          <ThumbsUp size={16} fill={isLiked ? "currentColor" : "none"} />
+          <span>{likesCount}</span>
         </div>
       </div>
     </article>

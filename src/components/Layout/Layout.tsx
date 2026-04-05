@@ -2,6 +2,8 @@ import { Outlet } from 'react-router-dom';
 import styles from './layout.module.scss';
 import topRectangle from '../../assets/top-rectangle.svg'
 import bottomRectangle from '../../assets/bottom-rectangle.svg';
+import { LogOutIcon } from 'lucide-react';
+import { logout } from '../../services/auth.service';
 
 export const Layout = () => {
   return (
@@ -10,6 +12,7 @@ export const Layout = () => {
       <img src={bottomRectangle} alt="" className={styles.bottomRectangle} />
 
       <main className={styles.mainContent}>
+        <LogOutIcon onClick={() => logout()}/>
         <Outlet />
       </main>
 
