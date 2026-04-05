@@ -5,7 +5,7 @@ interface ButtonProps {
   variant?: 'primary' | 'secondary';
   onClick?: () => void;
   type?: 'button' | 'submit';
-  disabled: boolean
+  disabled?: boolean
 }
 
 export const Button = ({ text, variant = 'primary', onClick, type = 'button', disabled }: ButtonProps) => {

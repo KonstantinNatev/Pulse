@@ -9,7 +9,6 @@ import { useState, type ChangeEvent, type FormEvent } from 'react';
 export const Login = () => {
   const navigate = useNavigate();
 
-  // 1. Състояние за формата
   const [formData, setFormData] = useState({
     email: '',
     password: '',
