@@ -14,10 +14,10 @@ export const Welcome = () => {
         
         <div className={styles.buttonGroup}>
           <Link to="/register">
-            <Button text={"Register"} />
+            <Button text={"Register"} classes={styles.button}/>
           </Link>
           <Link to="/login">
-            <Button text={"Log in"} variant='secondary' />
+            <Button text={"Log in"} variant='secondary' classes={styles.button}/>
           </Link>
         </div>
       </div>

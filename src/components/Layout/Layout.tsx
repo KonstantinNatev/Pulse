@@ -7,6 +7,7 @@ import { useContext, useState } from 'react';
 import { logout } from '../../services/auth.service';
 import { AuthContext } from '../../context/AuthContext';
 import { EditProfileModal } from '../EditProfileModal/EditProfileModal';
+import logo from "../../assets/logo.svg";
 
 export const Layout = () => {
   const { user, setUser, isEditModalOpen, setIsEditModalOpen, refreshUser } = useContext(AuthContext);
@@ -27,9 +28,7 @@ export const Layout = () => {
     <div className={styles.wrapper}>
       <header className={styles.header}>
         <div className={styles.headerContent}>
-          <div className={styles.logo} onClick={() => navigate('/feed')}>
-            <span className={styles.orangeText}>share</span>book
-          </div>
+          <img className={styles.logo} src={logo} alt="" onClick={() => navigate('/feed')}/>
           {user && (
             <div className={styles.userSection}>
               <div 
@@ -63,7 +62,9 @@ export const Layout = () => {
       <img src={bottomRectangle} alt="" className={styles.bottomRectangle} />
 
       <main className={styles.mainContent}>
-        <Outlet />
+        <div className={styles.innerContainer}>
+          <Outlet />
+        </div>
       </main>
 
       <footer className={styles.footer}>
