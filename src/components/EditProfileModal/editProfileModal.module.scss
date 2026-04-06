@@ -1,109 +1,156 @@
 .overlay {
   position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: rgba(0, 0, 0, 0.5);
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
   display: flex;
   justify-content: center;
   align-items: center;
   z-index: 1000;
+  backdrop-filter: blur(2px);
 }
 
 .modal {
   background: white;
-  width: 500px;
-  border-radius: 12px;
-  padding: 24px;
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+  width: 100%;
+  max-width: 650px;
+  border-radius: 16px;
+  padding: 32px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
 
-  .header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 24px;
-    h2 {
-      font-size: 1.25rem;
-      margin: 0;
+  .title {
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 32px;
+    color: #1a1a1a;
+  }
+}
+
+.mainContent {
+  display: flex;
+  gap: 32px;
+  margin-bottom: 32px;
+}
+
+.avatarContainer {
+  flex-shrink: 0;
+
+  .avatarWrapper {
+    position: relative;
+    width: 110px;
+    height: 110px;
+
+    .avatarImg {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
     }
-    .closeIcon {
+
+    .removeBtn {
+      position: absolute;
+      top: 2px;
+      right: 2px;
+      background: #ff3b30;
+      border: 2px solid white;
+      border-radius: 50%;
+      width: 24px;
+      height: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       cursor: pointer;
-      color: #666;
+    }
+
+    .cameraBtn {
+      position: absolute;
+      bottom: 2px;
+      right: 2px;
+      background: #e0e0e0;
+      border: 2px solid white;
+      border-radius: 50%;
+      width: 32px;
+      height: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+
+      &:hover {
+        background: #d0d0d0;
+      }
     }
   }
 }
 
-.avatarSection {
+.fieldsContainer {
+  flex: 1;
   display: flex;
-  justify-content: center;
-  margin-bottom: 24px;
-
-  .avatarWrapper {
-    position: relative;
-    cursor: pointer;
-    img {
-      width: 80px;
-      height: 80px;
-      border-radius: 50%;
-      object-fit: cover;
-    }
-    .cameraBadge {
-      position: absolute;
-      bottom: 0;
-      right: 0;
-      background: white;
-      padding: 4px;
-      border-radius: 50%;
-      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
-      font-size: 12px;
-    }
-  }
+  flex-direction: column;
+  gap: 20px;
 }
 
 .row {
   display: flex;
-  gap: 16px;
-  margin-bottom: 16px;
+  gap: 20px;
 }
 
 .field {
-  flex: 1;
   display: flex;
-  flex-direction: column;
-  margin-bottom: 16px;
+  align-items: center;
+  gap: 16px;
 
   label {
-    font-size: 0.85rem;
-    font-weight: 600;
-    margin-bottom: 4px;
-    color: #333;
+    width: 100px;
+    font-size: 16px;
+    font-weight: 700;
+    color: #1a1a1a;
   }
+
   input {
-    padding: 10px;
-    border: 1px solid #ddd;
-    border-radius: 6px;
-    background: #f9f9f9;
+    flex: 1;
+    padding: 14px 20px;
+    border: none;
+    border-radius: 12px;
+    background: #e9ecef;
+    font-size: 16px;
+    color: #495057;
+    transition: all 0.2s;
+
     &:focus {
       outline: none;
-      border-color: #ff8c00;
+      background: #dee2e6;
     }
+  }
+}
+
+.row .field {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  label {
+    width: auto;
   }
 }
 
 .footer {
   display: flex;
-  justify-content: flex-end;
-  gap: 12px;
-  margin-top: 24px;
+  flex-direction: row-reverse;
+  justify-content: flex-start;
+  gap: 16px;
+  margin-top: 8px;
 
   .cancelBtn {
-    background: none;
+    background: #6c757d;
+    color: white;
     border: none;
-    color: #666;
+    padding: 10px 24px;
+    border-radius: 8px;
+    font-weight: 600;
     cursor: pointer;
+
     &:hover {
-      text-decoration: underline;
+      background: #5a6268;
     }
   }
 }
