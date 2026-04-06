@@ -1,7 +1,8 @@
-import { useState, type ChangeEvent } from 'react';
+import { useEffect, useRef, useState, type ChangeEvent } from 'react';
 import { Button } from '../Button/Button';
 import styles from './createPost.module.scss';
 import { createPost } from '../../services/posts.service';
+import DOMPurify from 'dompurify';
 
 interface CreatePostProps {
   onPostCreated?: () => void;
@@ -10,17 +11,21 @@ interface CreatePostProps {
 export const CreatePost = ({ onPostCreated }: CreatePostProps) => {
   const [content, setContent] = useState('');
   const [isLoading, setIsLoading] = useState(false);
+  const textareaRef = useRef<HTMLTextAreaElement>(null);
 
   const changeContentHandler = (e: ChangeEvent<HTMLTextAreaElement>) => {
     setContent(e.target.value);
   };
 
   const handlePostSubmit = async () => {
-    if (!content.trim()) return;
+    // Sanitize from SQL injection
+    const cleanContent = DOMPurify.sanitize(content).trim();
+
+    if (!cleanContent) return;
 
     setIsLoading(true);
     try {
-      await createPost(content);
+      await createPost(cleanContent);
       setContent('');
 
       if (onPostCreated) {
@@ -34,6 +39,14 @@ export const CreatePost = ({ onPostCreated }: CreatePostProps) => {
     }
   };
 
+  useEffect(() => {
+    const textarea = textareaRef.current;
+    if (textarea) {
+      textarea.style.height = '0px';
+      textarea.style.height = `${textarea.scrollHeight}px`;
+    }
+  }, [content]);
+
   return (
     <div className={styles.createPost}>
       <textarea
@@ -41,6 +54,8 @@ export const CreatePost = ({ onPostCreated }: CreatePostProps) => {
         value={content}
         onChange={changeContentHandler}
         disabled={isLoading}
+        rows={4}
+        ref={textareaRef}
       />
       <div className={styles.actions}>
         <Button

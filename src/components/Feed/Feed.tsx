@@ -1,28 +1,57 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useContext } from 'react';
 import { getPosts } from '../../services/posts.service';
 import type { Post } from '../../types/posts';
 import { CreatePost } from '../CreatePost/CreatePost';
 import { PostCard } from '../PostCard/PostCard';
 import { ProfileCard } from '../ProfileCard/ProfileCard';
 import styles from './feed.module.scss';
+import { Button } from '../Button/Button';
+import { AuthContext } from '../../context/AuthContext';
 
 export const Feed = () => {
-  const [posts, setPosts] = useState<Post[]>([]);
-  const [isLoading, setIsLoading] = useState<boolean>(true);
+  const { refreshUser } = useContext(AuthContext);
 
-  const fetchPosts = async () => {
+  const [posts, setPosts] = useState<Post[]>([]);
+  const [page, setPage] = useState(1);
+  const [isLoading, setIsLoading] = useState<boolean>(true);
+  const [isMoreLoading, setIsMoreLoading] = useState<boolean>(false);
+  const [hasMore, setHasMore] = useState<boolean>(true);
+  const ITEMS_LIMIT = 10;
+
+  const fetchPosts = async (targetPage: number, append: boolean) => {
     try {
-      const data = await getPosts();
-      setPosts(data.results);
+      const offset = (targetPage - 1) * ITEMS_LIMIT;
+      const data = await getPosts(ITEMS_LIMIT, offset);
+
+      if (append) {
+        setPosts((prev) => [...prev, ...data.results]);
+      } else {
+        setPosts(data.results);
+      }
+
+      setHasMore(data.pagination.hasMore);
     } catch (err) {
       console.error('Error fetching posts:', err);
     } finally {
       setIsLoading(false);
+      setIsMoreLoading(false);
     }
   };
 
+  const handleLoadMore = () => {
+    const nextPage = page + 1;
+    setPage(nextPage);
+    fetchPosts(nextPage, true);
+  };
+
+  const handleRefresh = () => {
+    setPage(1);
+    fetchPosts(1, false);
+    refreshUser();
+  };
+
   useEffect(() => {
-    fetchPosts();
+    fetchPosts(1, false);
   }, []);
 
   return (
@@ -31,11 +60,21 @@ export const Feed = () => {
         <ProfileCard />
       </div>
       <div className={styles.mainCol}>
-        <CreatePost onPostCreated={fetchPosts} />
-        {isLoading ? (
-          <p>Loading posts...</p>
-        ) : (
-          posts.map((post: Post) => <PostCard key={post.id} post={post} />)
+        <CreatePost onPostCreated={handleRefresh} />
+        <div className={styles.postsContainer}>
+          {isLoading ? (
+            <p>Loading posts...</p>
+          ) : (
+            posts.map((post: Post) => <PostCard key={post.id} post={post} />)
+          )}
+        </div>
+        {hasMore && (
+          <Button
+            text={isMoreLoading ? 'Loading...' : 'Load more'}
+            variant="primary"
+            onClick={handleLoadMore}
+            classes={styles.loadMoreBtn}
+          />
         )}
       </div>
     </div>

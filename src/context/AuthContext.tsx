@@ -1,9 +1,12 @@
 import { createContext, useState, useEffect, type ReactNode } from 'react';
 import { getUser } from '../services/users.services';
 import type { User } from '../types/users';
+import type { UserStats } from '../types/posts';
+import { getUserStats } from '../services/posts.service';
 
 interface AuthContextType {
   user: User | null;
+  stats: UserStats;
   isLoading: boolean;
   isEditModalOpen: boolean;
   breakpoint: string;
@@ -14,6 +17,7 @@ interface AuthContextType {
 
 const AuthContext = createContext<AuthContextType>({
   user: null,
+  stats: { postCount: 0, likeCount: 0 },
   isLoading: true,
   isEditModalOpen: false,
   breakpoint: 'xs',
@@ -24,18 +28,20 @@ const AuthContext = createContext<AuthContextType>({
 
 function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
+  const [stats, setStats] = useState<UserStats>({ postCount: 0, likeCount: 0 });
   const [isEditModalOpen, setIsEditModalOpen] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
   const [breakpoint, setBreakpoint] = useState('xs');
 
   const refreshUser = async () => {
     try {
-      setIsLoading(true);
-      const data = await getUser();
-      setUser(data);
-    } catch (error: unknown) {
+      const [userData, statsData] = await Promise.all([getUser(), getUserStats()]);
+      setUser(userData);
+      setStats(statsData);
+    } catch (error) {
       setUser(null);
       localStorage.removeItem('token');
+      console.error('Refresh function failed: ', error);
     } finally {
       setIsLoading(false);
     }
@@ -69,6 +75,7 @@ function AuthProvider({ children }: { children: ReactNode }) {
     <AuthContext.Provider
       value={{
         user,
+        stats,
         isEditModalOpen,
         isLoading,
         breakpoint,

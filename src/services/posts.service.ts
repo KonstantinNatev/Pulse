@@ -3,7 +3,7 @@ import axios from 'axios';
 
 const BASE_URL = `${import.meta.env.VITE_API_BASE_URL}/api/posts`;
 
-export const getPosts = async (limit = 10, offset = 0): Promise<PostsResponse> => {
+export const getPosts = async (limit: number, offset: number): Promise<PostsResponse> => {
   try {
     const response = await axios.get<PostsResponse>(BASE_URL, {
       params: { limit, offset },

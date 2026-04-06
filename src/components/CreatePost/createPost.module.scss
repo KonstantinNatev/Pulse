@@ -1,33 +1,45 @@
-@use '../../styles/variables' as v;
+@import '../../styles/variables';
 
 .createPost {
-  background: v.$white;
-  border-radius: v.$border-radius-md;
-  padding: 1.5rem;
-  margin-bottom: 1.5rem;
+  width: 100%;
+  background: $white;
+  border-radius: 10px;
+  border: 1px solid $border-color;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
 
   textarea {
-    width: 100%;
+    width: 97%;
     border: none;
     resize: none;
     font-family: inherit;
-    font-size: 0.95rem;
-    min-height: 60px;
+    font-size: 16px;
     outline: none;
+    color: $text-main;
+    display: block;
+    padding: 10px 10px 0 10px;
+    max-height: 120px;
+
     &::placeholder {
-      color: v.$text-muted;
+      color: #757575;
     }
   }
 
   .actions {
     display: flex;
     justify-content: flex-end;
-    margin-top: 1rem;
-    border-top: 1px solid v.$border-color;
-    padding-top: 1rem;
+    align-items: center;
+    padding: 6px 20px;
+    border-top: 1px solid $border-color;
+    background-color: transparent;
 
     button {
-      padding: 6px 20px; // Малко по-малък бутон за тук
+      padding: 8px 24px;
+      font-size: 15px;
+      font-weight: 600;
+      height: 38px;
+      border-radius: 6px;
+      min-width: 100px;
     }
   }
 }
