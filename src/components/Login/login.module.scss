@@ -4,6 +4,16 @@
   display: flex;
   flex-direction: column;
   height: 100%;
+  flex: 1;
+
+  .backButton {
+      align-self: flex-start;
+      position: relative;
+      top: 40px;
+      left: 38px;
+      color: v.$text-main;
+      cursor: pointer;
+    }
 
   .header {
     height: 70px;
@@ -18,27 +28,21 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    padding-top: 1rem;
-
-    .backButton {
-      align-self: flex-start;
-      margin-left: 20%;
-      color: v.$text-main;
-      margin-bottom: 0.5rem;
-    }
+    height: 100%;
+    justify-content: center;
 
     .welcomeSection {
       display: flex;
       flex-direction: column;
       align-items: center;
-      margin-bottom: 2rem;
+      margin-bottom: 32px;
 
       .avatarIcon {
-        margin-bottom: 0.5rem;
+        margin-bottom: 8px;
       }
 
       .title {
-        font-size: 1.5rem;
+        font-size: 20px;
         font-weight: 600;
         color: v.$text-main;
       }
@@ -49,7 +53,7 @@
       max-width: 450px;
       display: flex;
       flex-direction: column;
-      gap: 1.2rem;
+      gap: 18px;
 
       .inputGroup {
         position: relative;
@@ -59,35 +63,41 @@
         .icon {
           position: absolute;
           left: 15px;
-          color: v.$text-muted;
         }
 
         .eyeIcon {
           position: absolute;
           right: 15px;
-          color: v.$text-muted;
           cursor: pointer;
         }
 
         input {
           width: 100%;
-          padding: 14px 15px;
+          padding: 18px 15px;
           padding-left: 45px;
           background-color: v.$input-bg;
           border: none;
-          border-radius: v.$border-radius-sm;
+          border-radius: 10px;
           font-family: inherit;
+          box-shadow: 0 3px 6px rgba(0, 0, 0, 0.1);
 
           &:focus {
             outline: 1px solid v.$primary-orange;
+            box-shadow: 0 4px 12px rgba(255, 140, 0, 0.1);
           }
         }
       }
 
       .actionRow {
-        display: flex;
-        justify-content: flex-end;
-        margin-top: 0.5rem;
+         display: flex;
+        justify-content: center;
+        margin-top: 16px;
+
+        .button {
+          width: 160px;
+          height: 48px;
+          font-size: 18px;
+        }
       }
     }
   }
