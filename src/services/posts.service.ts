@@ -10,8 +10,7 @@ export const getPosts = async (limit = 10, offset = 0): Promise<PostsResponse> =
       withCredentials: true
     });
     return response.data;
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  } catch (error: any) {
+  } catch (error: unknown) {
     throw error.response?.data?.message || 'Failed to fetch posts';
   }
 };
@@ -29,8 +28,7 @@ export const createPost = async (content: string): Promise<Post> => {
 export const likePost = async (postId: number): Promise<void> => {
   try {
     await axios.post(`${BASE_URL}/${postId}/like`, {},  { withCredentials: true });
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  } catch (error: any) {
+  } catch (error: unknown) {
     throw error.response?.data?.message || 'Failed to like post';
   }
 };
@@ -38,8 +36,7 @@ export const likePost = async (postId: number): Promise<void> => {
 export const dislikePost = async (postId: number): Promise<void> => {
   try {
     await axios.post(`${BASE_URL}/${postId}/dislike`, {},  { withCredentials: true });
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  } catch (error: any) {
+  } catch (error: unknown) {
     throw error.response?.data?.message || 'Failed to dislike post';
   }
 };
@@ -48,8 +45,7 @@ export const getUserStats = async (): Promise<UserStats> => {
   try {
     const response = await axios.get<UserStats>(`${BASE_URL}/me/info`, { withCredentials: true });
     return response.data;
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  } catch (error: any) {
+  } catch (error: unknown) {
     throw error.response?.data?.message || 'Failed to fetch user stats';
   }
 };
