@@ -35,8 +35,7 @@ export const Login = () => {
 
       console.log('Login successful');
       navigate('/feed');
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    } catch (err: any) {
+    } catch (err: unknown) {
       setError(err);
     } finally {
       setIsLoading(false);
@@ -45,11 +44,10 @@ export const Login = () => {
 
   return (
     <div className={styles.loginContainer}>
-      <div className={styles.formWrapper}>
-        <Link to="/" className={styles.backButton}>
-          <ArrowLeft size={24} />
+       <Link to="/" className={styles.backButton}>
+          <ArrowLeft size={42} />
         </Link>
-
+      <div className={styles.formWrapper}>
         <div className={styles.welcomeSection}>
           <div className={styles.avatarIcon}>
             <UserCircle2 size={100} strokeWidth={1} color="#666" />
@@ -58,6 +56,7 @@ export const Login = () => {
         </div>
 
         {error && <p className={styles.errorMessage}>{error}</p>}
+
         <form className={styles.form} onSubmit={handleSubmit}>
           <div className={styles.inputGroup}>
             <Mail className={styles.icon} size={20} />
