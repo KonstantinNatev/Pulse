@@ -1,4 +1,4 @@
-@import "../../styles/variables";
+@import '../../styles/variables';
 
 .loginContainer {
   display: flex;
@@ -7,20 +7,22 @@
   flex: 1;
 
   .backButton {
-      align-self: flex-start;
-      position: relative;
-      top: 40px;
-      left: 38px;
-      color: $text-main;
-      cursor: pointer;
-    }
+    align-self: flex-start;
+    position: relative;
+    top: 40px;
+    left: 38px;
+    color: $text-main;
+    cursor: pointer;
+  }
 
   .header {
     height: 70px;
     display: flex;
     align-items: center;
     padding: 0 1rem;
-    .logo { height: 32px; }
+    .logo {
+      height: 32px;
+    }
   }
 
   .formWrapper {
@@ -35,14 +37,15 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      margin-bottom: 32px;
 
       .avatarIcon {
-        margin-bottom: 8px;
+        .icon {
+          width: 185px;
+        }
       }
 
       .title {
-        font-size: 20px;
+        font-size: 32px;
         font-weight: 600;
         color: $text-main;
       }
@@ -85,11 +88,15 @@
             outline: 1px solid $primary-orange;
             box-shadow: 0 4px 12px rgba(255, 140, 0, 0.1);
           }
+
+          &.error {
+            border: 3px solid #ff0000;
+          }
         }
       }
 
       .actionRow {
-         display: flex;
+        display: flex;
         justify-content: center;
         margin-top: 16px;
 

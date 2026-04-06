@@ -1,4 +1,4 @@
-@use "../../styles/variables" as v;
+@use '../../styles/variables' as v;
 
 .wrapper {
   width: 100%;
@@ -14,7 +14,7 @@
     display: flex;
     justify-content: center;
     align-items: center;
-    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
     position: sticky;
     top: 0;
     z-index: 100;
@@ -42,7 +42,7 @@
       align-items: center;
       gap: 8px;
       cursor: pointer;
-      
+
       .avatar {
         width: 32px;
         height: 32px;
@@ -50,7 +50,9 @@
         object-fit: cover;
       }
 
-      .rotate { transform: rotate(180deg); }
+      .rotate {
+        transform: rotate(180deg);
+      }
     }
   }
 
@@ -60,7 +62,7 @@
     right: 0;
     background: white;
     border-radius: 8px;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
     width: 160px;
     overflow: hidden;
     display: flex;
@@ -77,7 +79,9 @@
       cursor: pointer;
       color: #333;
 
-      &:hover { background: #f5f5f5; }
+      &:hover {
+        background: #f5f5f5;
+      }
     }
 
     .logoutBtn {

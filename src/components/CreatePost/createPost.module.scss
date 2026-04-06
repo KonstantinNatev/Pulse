@@ -1,4 +1,4 @@
-@use "../../styles/variables" as v;
+@use '../../styles/variables' as v;
 
 .createPost {
   background: v.$white;
@@ -14,7 +14,9 @@
     font-size: 0.95rem;
     min-height: 60px;
     outline: none;
-    &::placeholder { color: v.$text-muted; }
+    &::placeholder {
+      color: v.$text-muted;
+    }
   }
 
   .actions {
@@ -23,7 +25,7 @@
     margin-top: 1rem;
     border-top: 1px solid v.$border-color;
     padding-top: 1rem;
-    
+
     button {
       padding: 6px 20px; // Малко по-малък бутон за тук
     }

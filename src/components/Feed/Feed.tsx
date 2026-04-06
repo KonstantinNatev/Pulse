@@ -15,7 +15,7 @@ export const Feed = () => {
       const data = await getPosts();
       setPosts(data.results);
     } catch (err) {
-      console.error("Error fetching posts:", err);
+      console.error('Error fetching posts:', err);
     } finally {
       setIsLoading(false);
     }
@@ -35,9 +35,7 @@ export const Feed = () => {
         {isLoading ? (
           <p>Loading posts...</p>
         ) : (
-          posts.map((post: Post) => (
-            <PostCard key={post.id} post={post} />
-          ))
+          posts.map((post: Post) => <PostCard key={post.id} post={post} />)
         )}
       </div>
     </div>

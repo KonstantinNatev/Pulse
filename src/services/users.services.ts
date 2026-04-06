@@ -1,5 +1,5 @@
-import axios from "axios";
-import type { UpdateUserData, User } from "../types/users";
+import axios from 'axios';
+import type { UpdateUserData, User } from '../types/users';
 
 const BASE_URL = `${import.meta.env.VITE_API_BASE_URL}/api/users/me`;
 
@@ -15,7 +15,7 @@ export const getUser = async (): Promise<User> => {
 export const updateUser = async (data: UpdateUserData): Promise<User> => {
   try {
     const formData = new FormData();
-    
+
     if (data.first_name) formData.append('first_name', data.first_name);
     if (data.last_name) formData.append('last_name', data.last_name);
     if (data.jobTitle) formData.append('jobTitle', data.jobTitle);

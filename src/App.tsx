@@ -1,4 +1,4 @@
-import './App.css'
+import './App.css';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { Layout } from './components/Layout/Layout';
 import { Welcome } from './components/Welcome/Welcome';
@@ -13,25 +13,25 @@ function App() {
   return (
     <AuthProvider>
       <BrowserRouter>
-          <Routes>
-            <Route element={<Layout />}>
+        <Routes>
+          <Route element={<Layout />}>
             <Route path="/" element={<Navigate to="/welcome" replace />} />
             <Route path="/welcome" element={<Welcome />} />
-              <Route path="/register" element={<Register />} />
-              <Route path="/login" element={<Login />} />
+            <Route path="/register" element={<Register />} />
+            <Route path="/login" element={<Login />} />
 
-              {/* Protected Routes */}
-              <Route element={<ProtectedRoute />}>
-                  <Route path="/feed" element={<Feed />} />
-              </Route>
-
-              {/* Not Found Routes */}
-              <Route path="*" element={<NotFound />} />
+            {/* Protected Routes */}
+            <Route element={<ProtectedRoute />}>
+              <Route path="/feed" element={<Feed />} />
             </Route>
-          </Routes>
+
+            {/* Not Found Routes */}
+            <Route path="*" element={<NotFound />} />
+          </Route>
+        </Routes>
       </BrowserRouter>
     </AuthProvider>
-  )
+  );
 }
 
-export default App
+export default App;

@@ -1,4 +1,4 @@
-@use "../../styles/variables" as v;
+@use '../../styles/variables' as v;
 
 %btn-base {
   padding: 10px 25px;
@@ -30,7 +30,7 @@
 
 .secondary {
   @extend %btn-base;
-  background-color: #E5E5E5;
+  background-color: #e5e5e5;
   color: v.$primary-orange;
   border: 2px solid v.$primary-orange;
 

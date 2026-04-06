@@ -1,9 +1,9 @@
-@use "../../styles/variables" as v;
+@use '../../styles/variables' as v;
 
 .sidebar {
   background: v.$white;
   border-radius: v.$border-radius-md;
-  width: 240px;
+  width: 216px;
   overflow: hidden;
 
   .profileInfo {
@@ -29,8 +29,15 @@
       margin-bottom: 10px;
     }
 
-    h3 { font-size: 0.9rem; margin: 0; }
-    p { font-size: 0.75rem; color: v.$text-muted; margin: 5px 0 0; }
+    h3 {
+      font-size: 0.9rem;
+      margin: 0;
+    }
+    p {
+      font-size: 0.75rem;
+      color: v.$text-muted;
+      margin: 5px 0 0;
+    }
   }
 
   .stats {
@@ -39,10 +46,19 @@
       flex: 1;
       padding: 1rem 0;
       text-align: center;
-      &:first-child { border-right: 1px solid v.$border-color; }
+      &:first-child {
+        border-right: 1px solid v.$border-color;
+      }
 
-      strong { display: block; font-size: 1rem; }
-      span { font-size: 0.65rem; color: v.$text-muted; text-transform: uppercase; }
+      strong {
+        display: block;
+        font-size: 1rem;
+      }
+      span {
+        font-size: 0.65rem;
+        color: v.$text-muted;
+        text-transform: uppercase;
+      }
     }
   }
 }

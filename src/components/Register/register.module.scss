@@ -1,11 +1,11 @@
-@use "../../styles/variables" as v;
+@use '../../styles/variables' as v;
 
 .registerContainer {
   display: flex;
   flex-direction: column;
   height: 100%;
   flex: 1;
-  
+
   .backButton {
     align-self: flex-start;
     position: relative;
@@ -64,22 +64,27 @@
           box-shadow: 0 3px 6px rgba(0, 0, 0, 0.1);
 
           &.withoutIcon {
-            padding-left: 15px; 
+            padding-left: 15px;
           }
 
-          &::placeholder { color: v.$text-placeholder; }
-          &:focus { outline: 1px solid v.$primary-orange; 
-          box-shadow: 0 4px 12px rgba(255, 140, 0, 0.1);
-        }
+          &::placeholder {
+            color: v.$text-placeholder;
+          }
+          &:focus {
+            outline: 1px solid v.$primary-orange;
+            box-shadow: 0 4px 12px rgba(255, 140, 0, 0.1);
+          }
         }
       }
 
       .row {
         display: flex;
         gap: 16px;
-        .inputGroup { 
-          flex: 1; 
-          input { padding-left: 15px; }
+        .inputGroup {
+          flex: 1;
+          input {
+            padding-left: 15px;
+          }
         }
       }
 

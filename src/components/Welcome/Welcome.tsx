@@ -11,13 +11,13 @@ export const Welcome = () => {
           <img src={waveEmoji} alt="Welcome" className={styles.emoji} />
         </div>
         <h1 className={styles.welcomeTitle}>Welcome!</h1>
-        
+
         <div className={styles.buttonGroup}>
           <Link to="/register">
-            <Button text={"Register"} classes={styles.button}/>
+            <Button text={'Register'} classes={styles.button} />
           </Link>
           <Link to="/login">
-            <Button text={"Log in"} variant='secondary' classes={styles.button}/>
+            <Button text={'Log in'} variant="secondary" classes={styles.button} />
           </Link>
         </div>
       </div>

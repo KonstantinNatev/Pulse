@@ -18,7 +18,7 @@ export const EditProfileModal = ({ user, onClose, onUpdate }: EditProfileModalPr
     jobTitle: user.profile?.jobTitle || '',
     company: user.profile?.company || '',
   });
-  
+
   const [previewUrl, setPreviewUrl] = useState<string | null>(user.profile?.avatar || null);
   const [isLoading, setIsLoading] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -43,7 +43,7 @@ export const EditProfileModal = ({ user, onClose, onUpdate }: EditProfileModalPr
       onUpdate(); // Рефрешваме ProfileCard
       onClose(); // Затваряме модала
     } catch (err) {
-      console.error("Update failed", err);
+      console.error('Update failed', err);
     } finally {
       setIsLoading(false);
     }
@@ -60,15 +60,15 @@ export const EditProfileModal = ({ user, onClose, onUpdate }: EditProfileModalPr
         <form onSubmit={handleSubmit}>
           <div className={styles.avatarSection}>
             <div className={styles.avatarWrapper} onClick={() => fileInputRef.current?.click()}>
-              <img src={previewUrl || "https://via.placeholder.com/80"} alt="Avatar" />
+              <img src={previewUrl || 'https://via.placeholder.com/80'} alt="Avatar" />
               <div className={styles.cameraBadge}>📸</div>
             </div>
-            <input 
-              type="file" 
-              ref={fileInputRef} 
-              hidden 
-              accept="image/*" 
-              onChange={handleFileChange} 
+            <input
+              type="file"
+              ref={fileInputRef}
+              hidden
+              accept="image/*"
+              onChange={handleFileChange}
             />
           </div>
 
@@ -94,8 +94,15 @@ export const EditProfileModal = ({ user, onClose, onUpdate }: EditProfileModalPr
           </div>
 
           <div className={styles.footer}>
-            <button type="button" className={styles.cancelBtn} onClick={onClose}>Cancel</button>
-            <Button text={isLoading ? "Saving..." : "Save changes"} variant="primary" type="submit" disabled={isLoading} />
+            <button type="button" className={styles.cancelBtn} onClick={onClose}>
+              Cancel
+            </button>
+            <Button
+              text={isLoading ? 'Saving...' : 'Save changes'}
+              variant="primary"
+              type="submit"
+              disabled={isLoading}
+            />
           </div>
         </form>
       </div>

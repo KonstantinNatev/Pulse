@@ -8,7 +8,7 @@ interface CreatePostProps {
 }
 
 export const CreatePost = ({ onPostCreated }: CreatePostProps) => {
-  const [content, setContent] = useState("");
+  const [content, setContent] = useState('');
   const [isLoading, setIsLoading] = useState(false);
 
   const changeContentHandler = (e: ChangeEvent<HTMLTextAreaElement>) => {
@@ -21,31 +21,31 @@ export const CreatePost = ({ onPostCreated }: CreatePostProps) => {
     setIsLoading(true);
     try {
       await createPost(content);
-      setContent("");
-      
+      setContent('');
+
       if (onPostCreated) {
         onPostCreated();
       }
     } catch (error) {
-      console.error("Failed to create post:", error);
-      alert("Something went wrong. Please try again.");
+      console.error('Failed to create post:', error);
+      alert('Something went wrong. Please try again.');
     } finally {
       setIsLoading(false);
     }
   };
 
   return (
-   <div className={styles.createPost}>
-      <textarea 
-        placeholder="Share something to the community..." 
+    <div className={styles.createPost}>
+      <textarea
+        placeholder="Share something to the community..."
         value={content}
         onChange={changeContentHandler}
         disabled={isLoading}
       />
       <div className={styles.actions}>
-        <Button 
-          text={isLoading ? "Posting..." : "Post"} 
-          variant="primary" 
+        <Button
+          text={isLoading ? 'Posting...' : 'Post'}
+          variant="primary"
           onClick={handlePostSubmit}
           disabled={isLoading || !content.trim()}
         />
