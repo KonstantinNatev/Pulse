@@ -7,8 +7,7 @@ export const getUser = async (): Promise<User> => {
   try {
     const response = await axios.get<User>(BASE_URL, { withCredentials: true });
     return response.data;
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  } catch (error: any) {
+  } catch (error: unknown) {
     throw error.response?.data?.message || 'Failed to fetch posts';
   }
 };
@@ -25,8 +24,7 @@ export const updateUser = async (data: UpdateUserData): Promise<User> => {
 
     const response = await axios.put<User>(BASE_URL, formData, { withCredentials: true });
     return response.data;
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  } catch (error: any) {
+  } catch (error: unknown) {
     throw error.response?.data?.message || 'Failed to fetch posts';
   }
 };
