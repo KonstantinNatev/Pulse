@@ -18,6 +18,7 @@ export const Register = () => {
 
   const [error, setError] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(false);
+  const isMobile = breakpoint === 'xs' || breakpoint === 'sm';
 
   const handleChange = (e: ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
@@ -34,8 +35,7 @@ export const Register = () => {
       console.log('Registration successful:', response.message);
 
       navigate('/feed');
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    } catch (err: any) {
+    } catch (err) {
       setError(err);
     } finally {
       setIsLoading(false);
@@ -43,7 +43,7 @@ export const Register = () => {
   };
 
   return (
-    <div className={styles.registerContainer}>
+    <div className={`${styles.registerContainer} ${isMobile ? styles.mobile : ''}`}>
       <Link to="/" className={styles.backButton}>
         <ArrowLeft size={42} />
       </Link>
