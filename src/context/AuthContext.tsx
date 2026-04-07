@@ -4,12 +4,14 @@ import type { User } from '../types/users';
 import type { UserStats } from '../types/posts';
 import { getUserStats } from '../services/posts.service';
 
+type Breakpoint = 'xs' | 'sm' | 'md' | 'lg' | 'xl';
+
 interface AuthContextType {
   user: User | null;
   stats: UserStats;
   isLoading: boolean;
   isEditModalOpen: boolean;
-  breakpoint: string;
+  breakpoint: Breakpoint;
   setUser: (user: User | null) => void;
   setIsEditModalOpen: (open: boolean) => void;
   refreshUser: () => Promise<void>;
@@ -47,15 +49,15 @@ function AuthProvider({ children }: { children: ReactNode }) {
     }
   };
 
-  useEffect(() => {
-    const getBreakpoint = (width: number): Breakpoint => {
-      if (width < 600) return 'xs';
-      if (width < 810) return 'sm';
-      if (width < 1366) return 'md';
-      if (width < 1536) return 'lg';
-      return 'xl';
-    };
+  const getBreakpoint = (width: number): Breakpoint => {
+    if (width < 600) return 'xs';
+    if (width < 810) return 'sm';
+    if (width < 1366) return 'md';
+    if (width < 1536) return 'lg';
+    return 'xl';
+  };
 
+  useEffect(() => {
     const handleResize = () => {
       const current = getBreakpoint(window.innerWidth);
       setBreakpoint(current);
