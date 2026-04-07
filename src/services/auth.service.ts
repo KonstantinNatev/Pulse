@@ -1,5 +1,6 @@
-import axios from 'axios';
+import axios, { AxiosError } from 'axios';
 import type { RegisterData, AuthResponse, LoginData, ChangePasswordData } from '../types/auth';
+import type { ApiError } from './error';
 
 export const registerUser = async (data: RegisterData): Promise<AuthResponse> => {
   try {
@@ -12,7 +13,8 @@ export const registerUser = async (data: RegisterData): Promise<AuthResponse> =>
 
     return response.data;
   } catch (error: unknown) {
-    throw error.response?.data?.message || 'Registration failed';
+     const err = error as AxiosError<ApiError>;
+     throw err.response?.data?.message || 'Registration failed';
   }
 };
 
@@ -25,7 +27,8 @@ export const loginUser = async (data: LoginData): Promise<AuthResponse> => {
 
     return response.data;
   } catch (error: unknown) {
-    throw error.response?.data?.message || 'Login failed';
+    const err = error as AxiosError<ApiError>;
+    throw err.response?.data?.message || 'Login failed';
   }
 };
 
@@ -38,7 +41,8 @@ export const logout = async () => {
     );
     localStorage.removeItem('token');
   } catch (error: unknown) {
-    throw error.response?.data?.message || 'Logout failed';
+    const err = error as AxiosError<ApiError>;
+    throw err.response?.data?.message || 'Logout failed';
   }
 };
 
@@ -54,6 +58,7 @@ export const changePassword = async (data: ChangePasswordData) => {
 
     return response.data;
   } catch (error: unknown) {
-    throw error.response?.data?.message || 'Failed to change password';
+    const err = error as AxiosError<ApiError>;
+    throw err.response?.data?.message || 'Change password failed';
   }
 };
