@@ -1,14 +1,15 @@
 import { useState, useRef, type ChangeEvent } from 'react';
-import { X } from 'lucide-react';
+import { Camera } from 'lucide-react';
 import { Button } from '../Button/Button';
 import { updateUser } from '../../services/users.services';
 import type { User, UpdateUserData } from '../../types/users';
 import styles from './editProfileModal.module.scss';
+import defaultUserIcon from '../../assets/user-icon.svg';
 
 interface EditProfileModalProps {
   user: User;
   onClose: () => void;
-  onUpdate: () => void; // За да рефрешнем данните в ProfileCard
+  onUpdate: () => void;
 }
 
 export const EditProfileModal = ({ user, onClose, onUpdate }: EditProfileModalProps) => {
@@ -18,7 +19,7 @@ export const EditProfileModal = ({ user, onClose, onUpdate }: EditProfileModalPr
     jobTitle: user.profile?.jobTitle || '',
     company: user.profile?.company || '',
   });
-  
+
   const [previewUrl, setPreviewUrl] = useState<string | null>(user.profile?.avatar || null);
   const [isLoading, setIsLoading] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -31,7 +32,7 @@ export const EditProfileModal = ({ user, onClose, onUpdate }: EditProfileModalPr
     const file = e.target.files?.[0];
     if (file) {
       setFormData({ ...formData, avatar: file });
-      setPreviewUrl(URL.createObjectURL(file)); // Локално превю на снимката
+      setPreviewUrl(URL.createObjectURL(file));
     }
   };
 
@@ -39,63 +40,84 @@ export const EditProfileModal = ({ user, onClose, onUpdate }: EditProfileModalPr
     e.preventDefault();
     setIsLoading(true);
     try {
+      console.log('formData', formData);
+
       await updateUser(formData);
-      onUpdate(); // Рефрешваме ProfileCard
-      onClose(); // Затваряме модала
+      onUpdate();
+      onClose();
     } catch (err) {
-      console.error("Update failed", err);
+      console.error('Update failed', err);
     } finally {
       setIsLoading(false);
     }
   };
 
   return (
-    <div className={styles.overlay}>
-      <div className={styles.modal}>
-        <div className={styles.header}>
-          <h2>Edit your profile</h2>
-          <X className={styles.closeIcon} onClick={onClose} />
-        </div>
+    <div className={styles.overlay} onClick={onClose}>
+      <div className={styles.modal} onClick={(e) => e.stopPropagation()}>
+        <h2 className={styles.title}>Edit your profile</h2>
 
-        <form onSubmit={handleSubmit}>
-          <div className={styles.avatarSection}>
-            <div className={styles.avatarWrapper} onClick={() => fileInputRef.current?.click()}>
-              <img src={previewUrl || "https://via.placeholder.com/80"} alt="Avatar" />
-              <div className={styles.cameraBadge}>📸</div>
+        <form onSubmit={handleSubmit} className={styles.form}>
+          <div className={styles.mainContent}>
+            <div className={styles.avatarContainer}>
+              <div className={styles.avatarWrapper}>
+                <img
+                  src={previewUrl || defaultUserIcon}
+                  alt="Profile"
+                  className={styles.avatarImg}
+                />
+                <button
+                  type="button"
+                  className={styles.cameraBtn}
+                  onClick={() => fileInputRef.current?.click()}
+                >
+                  <Camera size={16} color="#555" />
+                </button>
+              </div>
+              <input
+                type="file"
+                ref={fileInputRef}
+                hidden
+                accept="image/*"
+                onChange={handleFileChange}
+              />
             </div>
-            <input 
-              type="file" 
-              ref={fileInputRef} 
-              hidden 
-              accept="image/*" 
-              onChange={handleFileChange} 
-            />
-          </div>
 
-          <div className={styles.row}>
-            <div className={styles.field}>
-              <label>First name</label>
-              <input name="first_name" value={formData.first_name} onChange={handleChange} />
+            <div className={styles.fieldsContainer}>
+              <div className={styles.row}>
+                <div className={styles.field}>
+                  <label>First name</label>
+                  <input name="first_name" value={formData.first_name} onChange={handleChange} />
+                </div>
+                <div className={styles.field}>
+                  <label>Last name</label>
+                  <input name="last_name" value={formData.last_name} onChange={handleChange} />
+                </div>
+              </div>
+
+              <div className={`${styles.field} ${styles.fullWidth}`}>
+                <label>Position</label>
+                <input name="jobTitle" value={formData.jobTitle} onChange={handleChange} disabled />
+              </div>
+
+              <div className={`${styles.field} ${styles.fullWidth}`}>
+                <label>Company</label>
+                <input name="company" value={formData.company} onChange={handleChange} disabled />
+              </div>
             </div>
-            <div className={styles.field}>
-              <label>Last name</label>
-              <input name="last_name" value={formData.last_name} onChange={handleChange} />
-            </div>
-          </div>
-
-          <div className={styles.field}>
-            <label>Position</label>
-            <input name="jobTitle" value={formData.jobTitle} onChange={handleChange} />
-          </div>
-
-          <div className={styles.field}>
-            <label>Company</label>
-            <input name="company" value={formData.company} onChange={handleChange} />
           </div>
 
           <div className={styles.footer}>
-            <button type="button" className={styles.cancelBtn} onClick={onClose}>Cancel</button>
-            <Button text={isLoading ? "Saving..." : "Save changes"} variant="primary" type="submit" disabled={isLoading} />
+            <button type="button" className={styles.cancelBtn} onClick={onClose}>
+              Cancel
+            </button>
+
+            <Button
+              text={isLoading ? 'Saving...' : 'Save changes'}
+              variant="primary"
+              type="submit"
+              disabled={isLoading}
+            />
           </div>
         </form>
       </div>

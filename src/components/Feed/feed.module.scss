@@ -1,18 +1,17 @@
-@use "../../styles/variables" as v;
+@use '../../styles/variables' as v;
 
 .feedLayout {
   display: flex;
   justify-content: center;
-  gap: 2rem;
-  margin: 0 auto;
-  padding: 2rem 1rem;
+  padding: 32px 16px;
   position: relative;
   z-index: 1;
+  width: 100%;
+  gap: 20px;
 
   .leftCol {
-    flex: 0 0 250px;
     position: sticky;
-    top: calc(v.$nav-height + 20px);
+    top: 80px;
     height: fit-content;
   }
 
@@ -21,10 +20,16 @@
     max-width: 600px;
     display: flex;
     flex-direction: column;
-    gap: 1.5rem;
+    gap: 24px;
+
+    .postsContainer {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
 
     .loadMoreBtn {
-      margin: 1rem auto;
+      margin: 0 auto;
       display: block;
     }
   }
