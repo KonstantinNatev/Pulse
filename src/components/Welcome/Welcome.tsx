@@ -2,11 +2,10 @@ import { Link } from 'react-router-dom';
 import styles from './welcome.module.scss';
 import waveEmoji from '../../assets/wave-emoji.svg';
 import { Button } from '../Button/Button';
-import { AuthContext } from '../../context/AuthContext';
-import { useContext } from 'react';
+import { useBreakpoint } from '../../hooks/useBreakpoint';
 
 export const Welcome = () => {
-  const { breakpoint } = useContext(AuthContext);
+  const breakpoint = useBreakpoint();
   const isMobile = breakpoint === 'xs' || breakpoint === 'sm';
 
   return (

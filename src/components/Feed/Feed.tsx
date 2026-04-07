@@ -7,10 +7,12 @@ import { ProfileCard } from '../ProfileCard/ProfileCard';
 import styles from './feed.module.scss';
 import { Button } from '../Button/Button';
 import { AuthContext } from '../../context/AuthContext';
+import { useBreakpoint } from '../../hooks/useBreakpoint';
 
 export const Feed = () => {
-  const { refreshUser, breakpoint } = useContext(AuthContext);
-  const isMobile = breakpoint === 'xs' || breakpoint === 'sm';
+  const { refreshUser } = useContext(AuthContext);
+  const breakpoint = useBreakpoint();
+    const isMobile = breakpoint === 'xs' || breakpoint === 'sm';
 
   const [posts, setPosts] = useState<Post[]>([]);
   const [page, setPage] = useState(1);

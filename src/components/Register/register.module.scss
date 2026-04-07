@@ -124,6 +124,7 @@
 
       .form {
         gap: 12px;
+        max-width: 320px;
 
         .inputGroup {
           input {
@@ -137,8 +138,9 @@
               padding-left: 15px;
             }
           }
-          
-          .icon, .eyeIcon {
+
+          .icon,
+          .eyeIcon {
             width: 18px;
           }
         }

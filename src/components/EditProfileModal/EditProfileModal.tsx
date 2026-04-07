@@ -5,6 +5,7 @@ import { updateUser } from '../../services/users.services';
 import type { User, UpdateUserData } from '../../types/users';
 import styles from './editProfileModal.module.scss';
 import defaultUserIcon from '../../assets/user-icon.svg';
+import { useBreakpoint } from '../../hooks/useBreakpoint';
 
 interface EditProfileModalProps {
   user: User;
@@ -13,7 +14,7 @@ interface EditProfileModalProps {
 }
 
 export const EditProfileModal = ({ user, onClose, onUpdate }: EditProfileModalProps) => {
-  const { breakpoint } = useContext(AuthContext);
+  const breakpoint = useBreakpoint();
   const isMobile = breakpoint === 'xs' || breakpoint === 'sm';
 
   const [formData, setFormData] = useState<UpdateUserData>({
@@ -56,11 +57,8 @@ export const EditProfileModal = ({ user, onClose, onUpdate }: EditProfileModalPr
   };
 
   return (
-    <div className={styles.overlay} onClick={onClose}>
-      <div 
-        className={`${styles.modal} ${isMobile ? styles.mobile : ''}`} 
-        onClick={(e) => e.stopPropagation()}
-      >
+    <div className={`${styles.overlay} ${isMobile ? styles.mobile : ''}`} onClick={onClose}>
+      <div className={styles.modal} onClick={(e) => e.stopPropagation()}>
         <h2 className={styles.title}>Edit your profile</h2>
 
         <form onSubmit={handleSubmit} className={styles.form}>

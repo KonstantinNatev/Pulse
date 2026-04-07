@@ -6,13 +6,15 @@ import { ThumbsUp } from 'lucide-react';
 import defaultUserIcon from '../../assets/user-icon.svg';
 import { formatDistanceToNow } from 'date-fns';
 import { AuthContext } from '../../context/AuthContext';
+import { useBreakpoint } from '../../hooks/useBreakpoint';
 
 interface PostCardProps {
   post: Post;
 }
 
 export const PostCard = ({ post }: PostCardProps) => {
-  const { refreshUser, breakpoint } = useContext(AuthContext);
+  const { refreshUser } = useContext(AuthContext);
+  const breakpoint = useBreakpoint();
   const isMobile = breakpoint === 'xs' || breakpoint === 'sm';
 
   const [isLiked, setIsLiked] = useState(post.isLiked);
@@ -76,9 +78,11 @@ export const PostCard = ({ post }: PostCardProps) => {
         <p className={`${styles.content} ${isExpanded ? styles.expanded : ''}`}>{post.content}</p>
 
         {isLongText && (
-          <button className={styles.seeMore} onClick={() => setIsExpanded(!isExpanded)}>
-            {isExpanded ? 'show less' : 'see more'}
-          </button>
+          <div className={styles.seeMoreContainer}>
+            <button className={styles.seeMore} onClick={() => setIsExpanded(!isExpanded)}>
+              {isExpanded ? 'show less' : 'see more'}
+            </button>
+          </div>
         )}
       </div>
 

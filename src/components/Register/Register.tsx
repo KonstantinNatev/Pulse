@@ -4,6 +4,7 @@ import { Button } from '../../components/Button/Button';
 import styles from './register.module.scss';
 import { useState, type ChangeEvent, type FormEvent } from 'react';
 import { registerUser } from '../../services/auth.service';
+import { useBreakpoint } from '../../hooks/useBreakpoint';
 
 export const Register = () => {
   const navigate = useNavigate();
@@ -18,6 +19,7 @@ export const Register = () => {
 
   const [error, setError] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(false);
+  const breakpoint = useBreakpoint();
   const isMobile = breakpoint === 'xs' || breakpoint === 'sm';
 
   const handleChange = (e: ChangeEvent<HTMLInputElement>) => {

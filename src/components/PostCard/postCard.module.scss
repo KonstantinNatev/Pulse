@@ -68,18 +68,20 @@
       }
     }
 
-    .seeMore {
-      background: none;
-      border: none;
-      color: #666;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      padding: 0;
-      margin-top: 4px;
+    .seeMoreContainer {
+      .seeMore {
+        background: none;
+        border: none;
+        color: #666;
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+        padding: 0;
+        margin-top: 4px;
 
-      &:hover {
-        text-decoration: underline;
+        &:hover {
+          text-decoration: underline;
+        }
       }
     }
   }
@@ -138,8 +140,18 @@
         width: 44px;
         height: 44px;
       }
-      .meta h4 { font-size: 15px; }
-      .meta p { font-size: 12px; }
+      .meta h4 {
+        font-size: 15px;
+      }
+      .meta p {
+        font-size: 12px;
+      }
+    }
+
+    .seeMoreContainer {
+      width: 100%;
+      display: flex;
+      justify-content: flex-end;
     }
 
     .footer {

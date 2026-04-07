@@ -139,27 +139,27 @@
   &.mobile {
     header {
       height: 50px;
-      
-      .logo {
-        width: 150px;
+
+      .headerContent {
+        justify-content: center;
       }
     }
 
+    .logo {
+      width: 150px;
+    }
+
     .topRectangle {
-      width: 250px;
+      width: 280px;
     }
 
     .bottomRectangle {
-      width: 200px;
+      width: 350px;
     }
 
     .footer {
       padding: 16px;
       font-size: 10px;
-    }
-    
-    .mainContent .innerContainer {
-        padding: 0 16px;
     }
   }
 }

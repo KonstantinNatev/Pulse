@@ -13,8 +13,8 @@ export const registerUser = async (data: RegisterData): Promise<AuthResponse> =>
 
     return response.data;
   } catch (error: unknown) {
-     const err = error as AxiosError<ApiError>;
-     throw err.response?.data?.message || 'Registration failed';
+    const err = error as AxiosError<ApiError>;
+    throw err.response?.data?.message || 'Registration failed';
   }
 };
 

@@ -6,10 +6,13 @@ import { loginUser } from '../../services/auth.service';
 import { useContext, useState, type ChangeEvent, type FormEvent } from 'react';
 import defaultUserIcon from '../../assets/user-icon.svg';
 import { AuthContext } from '../../context/AuthContext';
+import { useBreakpoint } from '../../hooks/useBreakpoint';
 
 export const Login = () => {
-  const { refreshUserр breakpoint } = useContext(AuthContext);
+  const { refreshUser } = useContext(AuthContext);
   const navigate = useNavigate();
+
+  const breakpoint = useBreakpoint();
   const isMobile = breakpoint === 'xs' || breakpoint === 'sm';
 
   const [formData, setFormData] = useState({
@@ -17,7 +20,7 @@ export const Login = () => {
     password: '',
   });
 
-  const [error, setError] = useState<string | null>(null);
+  const [error, setError] = useState(null);
   const [isLoading, setIsLoading] = useState(false);
 
   const handleChange = (e: ChangeEvent<HTMLInputElement>) => {
@@ -41,7 +44,7 @@ export const Login = () => {
 
       console.log('Login successful');
       navigate('/feed');
-    } catch (err: unknown) {
+    } catch (err) {
       setError(err);
     } finally {
       setIsLoading(false);
@@ -49,7 +52,7 @@ export const Login = () => {
   };
 
   return (
-    <div className={`${styles.loginContainer} ${isMobile ? styles.mobile : ''}}>
+    <div className={`${styles.loginContainer} ${isMobile ? styles.mobile : ''}`}>
       <Link to="/" className={styles.backButton}>
         <ArrowLeft size={42} />
       </Link>

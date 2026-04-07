@@ -8,13 +8,20 @@ import { logout } from '../../services/auth.service';
 import { AuthContext } from '../../context/AuthContext';
 import { EditProfileModal } from '../EditProfileModal/EditProfileModal';
 import logo from '../../assets/logo.svg';
+import defaultUserIcon from '../../assets/user-icon.svg';
+import { useBreakpoint } from '../../hooks/useBreakpoint';
 
 export const Layout = () => {
   const { user, setUser, isEditModalOpen, setIsEditModalOpen, refreshUser } =
     useContext(AuthContext);
+
+  const breakpoint = useBreakpoint();
+  const isMobile = breakpoint === 'xs' || breakpoint === 'sm';
+
+  console.log('isMobile', isMobile, breakpoint);
+
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const navigate = useNavigate();
-  const isMobile = breakpoint === 'xs' || breakpoint === 'sm';
 
   const handleLogout = () => {
     try {
@@ -37,7 +44,11 @@ export const Layout = () => {
             <div className={styles.userSection}>
               <div className={styles.profileTrigger} onClick={() => setIsMenuOpen(!isMenuOpen)}>
                 <ChevronDown size={16} className={isMenuOpen ? styles.rotate : ''} />
-                <img src={user.profile.avatar} alt="Profile" className={styles.avatar} />
+                <img
+                  src={user?.profile?.avatar || defaultUserIcon}
+                  alt="Profile"
+                  className={styles.avatar}
+                />
               </div>
 
               {isMenuOpen && (
