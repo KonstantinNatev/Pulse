@@ -101,4 +101,61 @@
       }
     }
   }
+
+  &.mobile {
+    .backButton {
+      top: 20px;
+      left: 15px;
+      svg {
+        width: 28px;
+        height: 28px;
+      }
+    }
+
+    .formWrapper {
+      justify-content: flex-start;
+      padding-top: 80px;
+
+      .title {
+        font-size: 22px;
+        margin-bottom: 40px;
+        align-self: center;
+      }
+
+      .form {
+        gap: 12px;
+
+        .inputGroup {
+          input {
+            padding: 14px 15px;
+            padding-left: 42px;
+            font-size: 15px;
+            border-radius: 15px;
+            background-color: #ececec;
+
+            &.withoutIcon {
+              padding-left: 15px;
+            }
+          }
+          
+          .icon, .eyeIcon {
+            width: 18px;
+          }
+        }
+
+        .row {
+          gap: 10px;
+        }
+
+        .actionRow {
+          margin-top: 30px;
+          .button {
+            width: 140px;
+            height: 45px;
+            font-size: 15px;
+          }
+        }
+      }
+    }
+  }
 }
