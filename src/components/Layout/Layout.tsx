@@ -14,6 +14,7 @@ export const Layout = () => {
     useContext(AuthContext);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const navigate = useNavigate();
+  const isMobile = breakpoint === 'xs' || breakpoint === 'sm';
 
   const handleLogout = () => {
     try {
@@ -28,7 +29,7 @@ export const Layout = () => {
   };
 
   return (
-    <div className={styles.wrapper}>
+    <div className={`${styles.wrapper} ${isMobile ? styles.mobile : ''}`}>
       <header className={styles.header}>
         <div className={styles.headerContent}>
           <img className={styles.logo} src={logo} alt="" onClick={() => navigate('/feed')} />
