@@ -108,4 +108,63 @@
       }
     }
   }
+
+  &.mobile {
+    .backButton {
+      top: 20px;
+      left: 15px;
+      svg {
+        width: 32px;
+        height: 32px;
+      }
+    }
+
+    .formWrapper {
+      justify-content: flex-start;
+      padding-top: 100px;
+
+      .welcomeSection {
+        margin-bottom: 30px;
+
+        .avatarIcon {
+          .icon {
+            width: 130px;
+          }
+        }
+
+        .title {
+          font-size: 18px;
+          font-weight: 600;
+        }
+      }
+
+      .form {
+        max-width: 320px;
+        gap: 12px;
+
+        .inputGroup {
+          input {
+            padding: 14px 15px;
+            padding-left: 42px;
+            font-size: 15px;
+            border-radius: 15px;
+            background-color: #ececec;
+          }
+          
+          .icon, .eyeIcon {
+            width: 18px;
+          }
+        }
+
+        .actionRow {
+          margin-top: 20px;
+          .button {
+            width: 130px;
+            height: 44px;
+            font-size: 15px;
+          }
+        }
+      }
+    }
+  }
 }
