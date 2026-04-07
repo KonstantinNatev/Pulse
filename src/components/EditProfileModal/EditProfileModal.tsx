@@ -13,6 +13,9 @@ interface EditProfileModalProps {
 }
 
 export const EditProfileModal = ({ user, onClose, onUpdate }: EditProfileModalProps) => {
+  const { breakpoint } = useContext(AuthContext);
+  const isMobile = breakpoint === 'xs' || breakpoint === 'sm';
+
   const [formData, setFormData] = useState<UpdateUserData>({
     first_name: user.first_name,
     last_name: user.last_name,
@@ -54,7 +57,10 @@ export const EditProfileModal = ({ user, onClose, onUpdate }: EditProfileModalPr
 
   return (
     <div className={styles.overlay} onClick={onClose}>
-      <div className={styles.modal} onClick={(e) => e.stopPropagation()}>
+      <div 
+        className={`${styles.modal} ${isMobile ? styles.mobile : ''}`} 
+        onClick={(e) => e.stopPropagation()}
+      >
         <h2 className={styles.title}>Edit your profile</h2>
 
         <form onSubmit={handleSubmit} className={styles.form}>
