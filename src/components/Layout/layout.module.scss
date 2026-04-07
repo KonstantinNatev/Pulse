@@ -135,4 +135,31 @@
     position: relative;
     z-index: 1;
   }
+
+  &.mobile {
+    header {
+      height: 50px;
+      
+      .logo {
+        width: 150px;
+      }
+    }
+
+    .topRectangle {
+      width: 250px;
+    }
+
+    .bottomRectangle {
+      width: 200px;
+    }
+
+    .footer {
+      padding: 16px;
+      font-size: 10px;
+    }
+    
+    .mainContent .innerContainer {
+        padding: 0 16px;
+    }
+  }
 }
