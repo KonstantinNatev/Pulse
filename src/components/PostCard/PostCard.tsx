@@ -12,7 +12,8 @@ interface PostCardProps {
 }
 
 export const PostCard = ({ post }: PostCardProps) => {
-  const { refreshUser } = useContext(AuthContext);
+  const { refreshUser, breakpoint } = useContext(AuthContext);
+  const isMobile = breakpoint === 'xs' || breakpoint === 'sm';
 
   const [isLiked, setIsLiked] = useState(post.isLiked);
   const [likesCount, setLikesCount] = useState(post.likesCount);
@@ -52,7 +53,7 @@ export const PostCard = ({ post }: PostCardProps) => {
   };
 
   return (
-    <div className={styles.card}>
+    <div className={`${styles.card} ${isMobile ? styles.mobile : ''}`}>
       <div className={styles.header}>
         <div className={styles.userContainer}>
           <img
