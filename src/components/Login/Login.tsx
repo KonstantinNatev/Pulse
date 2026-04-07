@@ -8,8 +8,9 @@ import defaultUserIcon from '../../assets/user-icon.svg';
 import { AuthContext } from '../../context/AuthContext';
 
 export const Login = () => {
-  const { refreshUser } = useContext(AuthContext);
+  const { refreshUserр breakpoint } = useContext(AuthContext);
   const navigate = useNavigate();
+  const isMobile = breakpoint === 'xs' || breakpoint === 'sm';
 
   const [formData, setFormData] = useState({
     email: '',
@@ -48,7 +49,7 @@ export const Login = () => {
   };
 
   return (
-    <div className={styles.loginContainer}>
+    <div className={`${styles.loginContainer} ${isMobile ? styles.mobile : ''}}>
       <Link to="/" className={styles.backButton}>
         <ArrowLeft size={42} />
       </Link>
