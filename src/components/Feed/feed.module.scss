@@ -33,4 +33,43 @@
       display: block;
     }
   }
+
+  &.mobile {
+    padding: 10px 0;
+    
+    .mainCol {
+      max-width: 100%;
+      gap: 8px;
+
+      .postsContainer {
+        gap: 8px;
+        padding: 0 10px;
+      }
+    }
+
+    .fab {
+      display: flex;
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      width: 65px;
+      height: 65px;
+      background-color: v.$primary-orange;
+      color: white;
+      border-radius: 50%;
+      border: none;
+      font-size: 36px;
+      font-weight: 300;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+      cursor: pointer;
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+    }
+    
+    .loadMoreBtn {
+      width: 90%;
+    }
+  }
 }
