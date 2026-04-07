@@ -126,4 +126,25 @@
       }
     }
   }
+
+  &.mobile {
+    border-radius: 8px;
+    padding: 12px;
+    border-left: none;
+    border-right: none;
+
+    .header {
+      .userContainer .avatar {
+        width: 44px;
+        height: 44px;
+      }
+      .meta h4 { font-size: 15px; }
+      .meta p { font-size: 12px; }
+    }
+
+    .footer {
+      border-top: 1px solid #eee;
+      margin-top: 8px;
+    }
+  }
 }
