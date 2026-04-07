@@ -153,4 +153,48 @@
       background: #5a6268;
     }
   }
+
+  &.mobile {
+    padding: 24px 16px;
+    max-height: 90vh;
+    overflow-y: auto;
+
+    .title {
+      font-size: 20px;
+      margin-bottom: 24px;
+    }
+
+    .mainContent {
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .row {
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .field {
+      flex-direction: row;
+      align-items: center;
+
+      label {
+        width: 85px;
+        font-size: 14px;
+      }
+
+      input {
+        padding: 10px 14px;
+      }
+    }
+
+    .footer {
+      flex-direction: row;
+      .cancelBtn, :global(.button) {
+        flex: 1;
+        font-size: 14px;
+        padding: 10px;
+      }
+    }
+  }
 }
