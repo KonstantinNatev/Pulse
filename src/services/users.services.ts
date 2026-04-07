@@ -1,5 +1,6 @@
-import axios from 'axios';
+import axios, { AxiosError } from 'axios';
 import type { UpdateUserData, User } from '../types/users';
+import type { ApiError } from './error';
 
 const BASE_URL = `${import.meta.env.VITE_API_BASE_URL}/api/users/me`;
 
@@ -8,7 +9,8 @@ export const getUser = async (): Promise<User> => {
     const response = await axios.get<User>(BASE_URL, { withCredentials: true });
     return response.data;
   } catch (error: unknown) {
-    throw error.response?.data?.message || 'Failed to fetch posts';
+    const err = error as AxiosError<ApiError>;
+    throw err.response?.data?.message || 'Get user details failed';
   }
 };
 
@@ -25,6 +27,7 @@ export const updateUser = async (data: UpdateUserData): Promise<User> => {
     const response = await axios.put<User>(BASE_URL, formData, { withCredentials: true });
     return response.data;
   } catch (error: unknown) {
-    throw error.response?.data?.message || 'Failed to fetch posts';
+    const err = error as AxiosError<ApiError>;
+    throw err.response?.data?.message || 'Update user details failed';
   }
 };
