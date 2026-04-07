@@ -2,10 +2,15 @@ import { Link } from 'react-router-dom';
 import styles from './welcome.module.scss';
 import waveEmoji from '../../assets/wave-emoji.svg';
 import { Button } from '../Button/Button';
+import { AuthContext } from '../../context/AuthContext';
+import { useContext } from 'react';
 
 export const Welcome = () => {
+  const { breakpoint } = useContext(AuthContext);
+  const isMobile = breakpoint === 'xs' || breakpoint === 'sm';
+
   return (
-    <div className={styles.container}>
+    <div className={`${styles.container} ${isMobile ? styles.mobile : ''}`}>
       <div className={styles.welcomeBox}>
         <div className={styles.emojiWrapper}>
           <img src={waveEmoji} alt="Welcome" className={styles.emoji} />
