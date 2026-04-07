@@ -9,7 +9,8 @@ import { Button } from '../Button/Button';
 import { AuthContext } from '../../context/AuthContext';
 
 export const Feed = () => {
-  const { refreshUser } = useContext(AuthContext);
+  const { refreshUser, breakpoint } = useContext(AuthContext);
+  const isMobile = breakpoint === 'xs' || breakpoint === 'sm';
 
   const [posts, setPosts] = useState<Post[]>([]);
   const [page, setPage] = useState(1);
@@ -55,12 +56,15 @@ export const Feed = () => {
   }, []);
 
   return (
-    <div className={styles.feedLayout}>
-      <div className={styles.leftCol}>
-        <ProfileCard />
-      </div>
+    <div className={`${styles.feedLayout} ${isMobile ? styles.mobile : ''}`}>
+      {!isMobile && (
+        <div className={styles.leftCol}>
+          <ProfileCard />
+        </div>
+      )}
+
       <div className={styles.mainCol}>
-        <CreatePost onPostCreated={handleRefresh} />
+        {!isMobile && <CreatePost onPostCreated={handleRefresh} />}
         <div className={styles.postsContainer}>
           {isLoading ? (
             <p>Loading posts...</p>
@@ -75,6 +79,12 @@ export const Feed = () => {
             onClick={handleLoadMore}
             classes={styles.loadMoreBtn}
           />
+        )}
+
+        {isMobile && (
+          <button className={styles.fab} onClick={() => {}}>
+            +
+          </button>
         )}
       </div>
     </div>
