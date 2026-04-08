@@ -147,12 +147,13 @@
 
   &.mobile {
     padding: 16px;
+    backdrop-filter: blur(10px);
 
     .modal {
       width: 90%;
-      max-width: 360px; // Малко по-широк, за да събере етикетите и инпутите на един ред
+      max-width: 360px;
       padding: 0 20px 32px 20px;
-      border-radius: 24px; // По-овални ъгли според дизайна
+      border-radius: 24px;
       max-height: 90vh;
       overflow-y: auto;
 

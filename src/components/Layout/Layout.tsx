@@ -2,8 +2,8 @@ import { Outlet, useNavigate } from 'react-router-dom';
 import styles from './layout.module.scss';
 import topRectangle from '../../assets/top-rectangle.svg';
 import bottomRectangle from '../../assets/bottom-rectangle.svg';
-import { ChevronDown, LogOut, UserCircle } from 'lucide-react';
-import { useContext, useState } from 'react';
+import { ChevronDown, LogOut, MoreHorizontal, UserCircle } from 'lucide-react';
+import { useContext, useEffect, useState } from 'react';
 import { logout } from '../../services/auth.service';
 import { AuthContext } from '../../context/AuthContext';
 import { EditProfileModal } from '../EditProfileModal/EditProfileModal';
@@ -35,35 +35,64 @@ export const Layout = () => {
     }
   };
 
+  useEffect(() => {
+    if (isMenuOpen && isMobile) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = 'unset';
+    }
+
+    // Cleanup функция, която връща скрола, ако компонентът се демнтира
+    return () => {
+      document.body.style.overflow = 'unset';
+    };
+  }, [isMenuOpen, isMobile]);
+
   return (
     <div className={`${styles.wrapper} ${isMobile ? styles.mobile : ''}`}>
       <header className={styles.header}>
         <div className={styles.headerContent}>
-          <img className={styles.logo} src={logo} alt="" onClick={() => navigate('/feed')} />
+          {isMobile && <div className={styles.placeholder} />}
+
+          <img
+            className={styles.logo}
+            src={logo}
+            alt="Sharebook"
+            onClick={() => navigate('/feed')}
+          />
+
           {user && (
             <div className={styles.userSection}>
-              <div className={styles.profileTrigger} onClick={() => setIsMenuOpen(!isMenuOpen)}>
-                <ChevronDown size={16} className={isMenuOpen ? styles.rotate : ''} />
-                <img
-                  src={user?.profile?.avatar || defaultUserIcon}
-                  alt="Profile"
-                  className={styles.avatar}
-                />
-              </div>
+              {isMobile ? (
+                <MoreHorizontal size={24} onClick={() => setIsMenuOpen(!isMenuOpen)} />
+              ) : (
+                <div className={styles.profileTrigger} onClick={() => setIsMenuOpen(!isMenuOpen)}>
+                  <ChevronDown size={16} className={isMenuOpen ? styles.rotate : ''} />
+                  <img
+                    src={user?.profile?.avatar || defaultUserIcon}
+                    alt="Profile"
+                    className={styles.avatar}
+                  />
+                </div>
+              )}
 
               {isMenuOpen && (
-                <div className={styles.dropdown}>
-                  <button
-                    onClick={() => {
-                      setIsEditModalOpen(true);
-                      setIsMenuOpen(false);
-                    }}
-                  >
-                    Edit profile <UserCircle size={16} />
-                  </button>
-                  <button onClick={handleLogout} className={styles.logoutBtn}>
-                    Log out <LogOut size={16} />
-                  </button>
+                <div className={styles.mobileOverlay}>
+                  <div className={styles.dropdown}>
+                    <button
+                      onClick={() => {
+                        setIsEditModalOpen(true);
+                        setIsMenuOpen(false);
+                      }}
+                    >
+                      <span>Edit profile</span>
+                      <UserCircle size={18} />
+                    </button>
+                    <button onClick={handleLogout} className={styles.logoutBtn}>
+                      <span>Log out</span>
+                      <LogOut size={18} />
+                    </button>
+                  </div>
                 </div>
               )}
             </div>

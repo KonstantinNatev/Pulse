@@ -12,13 +12,14 @@ import { useBreakpoint } from '../../hooks/useBreakpoint';
 export const Feed = () => {
   const { refreshUser } = useContext(AuthContext);
   const breakpoint = useBreakpoint();
-    const isMobile = breakpoint === 'xs' || breakpoint === 'sm';
+  const isMobile = breakpoint === 'xs' || breakpoint === 'sm';
 
   const [posts, setPosts] = useState<Post[]>([]);
   const [page, setPage] = useState(1);
   const [isLoading, setIsLoading] = useState<boolean>(true);
   const [isMoreLoading, setIsMoreLoading] = useState<boolean>(false);
   const [hasMore, setHasMore] = useState<boolean>(true);
+  const [showCreatePost, setShowCreatePost] = useState<boolean>(false);
   const ITEMS_LIMIT = 10;
 
   const fetchPosts = async (targetPage: number, append: boolean) => {
@@ -66,7 +67,11 @@ export const Feed = () => {
       )}
 
       <div className={styles.mainCol}>
-        {!isMobile && <CreatePost onPostCreated={handleRefresh} />}
+        <CreatePost
+          onPostCreated={handleRefresh}
+          isOpen={showCreatePost}
+          onClose={() => setShowCreatePost(false)}
+        />
         <div className={styles.postsContainer}>
           {isLoading ? (
             <p>Loading posts...</p>
@@ -84,7 +89,7 @@ export const Feed = () => {
         )}
 
         {isMobile && (
-          <button className={styles.fab} onClick={() => {}}>
+          <button className={styles.fab} onClick={() => setShowCreatePost(true)}>
             +
           </button>
         )}

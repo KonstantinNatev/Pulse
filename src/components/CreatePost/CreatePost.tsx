@@ -3,15 +3,21 @@ import { Button } from '../Button/Button';
 import styles from './createPost.module.scss';
 import { createPost } from '../../services/posts.service';
 import DOMPurify from 'dompurify';
+import { useBreakpoint } from '../../hooks/useBreakpoint';
 
 interface CreatePostProps {
   onPostCreated?: () => void;
+  isOpen: boolean;
+  onClose: (value: boolean) => void;
 }
 
-export const CreatePost = ({ onPostCreated }: CreatePostProps) => {
+export const CreatePost = ({ onPostCreated, isOpen, onClose }: CreatePostProps) => {
   const [content, setContent] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
+
+  const breakpoint = useBreakpoint();
+  const isMobile = breakpoint === 'xs' || breakpoint === 'sm';
 
   const changeContentHandler = (e: ChangeEvent<HTMLTextAreaElement>) => {
     setContent(e.target.value);
@@ -47,14 +53,57 @@ export const CreatePost = ({ onPostCreated }: CreatePostProps) => {
     }
   }, [content]);
 
+  useEffect(() => {
+    // This prevents the mobile-only modal from staying stuck on the screen if the user rotates their device
+    // For example Iphone 14 Pro Max
+    if (!isMobile && isOpen) {
+      onClose(false);
+    }
+  }, [isMobile, isOpen, onClose]);
+
+  if (isMobile) {
+    return isOpen ? (
+      <div className={styles.mobileOverlay}>
+        <div className={styles.mobileContainer}>
+          <div className={styles.mobileHeader}>
+            <button className={styles.cancelBtn} onClick={() => onClose(false)}>
+              Cancel
+            </button>
+            <span className={styles.headerTitle}>Create post</span>
+            <button
+              className={styles.postBtn}
+              onClick={handlePostSubmit}
+              disabled={isLoading || !content.trim()}
+            >
+              {isLoading ? '...' : 'Post'}
+            </button>
+          </div>
+
+          <div className={styles.mobileBody}>
+            <textarea
+              placeholder="Tell the world about your day..."
+              value={content}
+              onChange={changeContentHandler}
+              disabled={isLoading}
+              ref={textareaRef}
+              autoFocus
+            />
+          </div>
+        </div>
+      </div>
+    ) : (
+      <></>
+    );
+  }
+
   return (
-    <div className={styles.createPost}>
+    <div className={styles.container}>
       <textarea
         placeholder="Share something to the community..."
         value={content}
         onChange={changeContentHandler}
         disabled={isLoading}
-        rows={4}
+        rows={1}
         ref={textareaRef}
       />
       <div className={styles.actions}>
