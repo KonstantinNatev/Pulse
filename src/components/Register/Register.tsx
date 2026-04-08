@@ -1,10 +1,11 @@
 import { Link, useNavigate } from 'react-router-dom';
-import { ArrowLeft, Eye, User, LockKeyhole } from 'lucide-react';
+import { ArrowLeft, User, LockKeyhole } from 'lucide-react';
 import { Button } from '../../components/Button/Button';
 import styles from './register.module.scss';
 import { useState, type ChangeEvent, type FormEvent } from 'react';
 import { registerUser } from '../../services/auth.service';
 import { useBreakpoint } from '../../hooks/useBreakpoint';
+import { InputField } from '../InputField/InputField';
 
 export const Register = () => {
   const navigate = useNavigate();
@@ -52,78 +53,65 @@ export const Register = () => {
       <div className={styles.formWrapper}>
         <h2 className={styles.title}>Create an account</h2>
 
-        {error && <p className={styles.errorMessage}>{error}</p>}
-
         <form className={styles.form} onSubmit={handleSubmit}>
-          <div className={styles.inputGroup}>
-            <User className={styles.icon} size={20} strokeWidth={2} />
-            <input
-              type="email"
-              name="email"
-              placeholder="Email"
-              value={formData.email}
-              onChange={handleChange}
-              required
-            />
-          </div>
+          <InputField
+            name="email"
+            type="email"
+            placeholder="Email"
+            icon={User}
+            value={formData.email}
+            onChange={handleChange}
+            error={error ? error : null}
+            required
+          />
 
-          <div className={styles.inputGroup}>
-            <LockKeyhole className={styles.icon} size={20} strokeWidth={2} />
-            <input
-              type="password"
-              name="password"
-              placeholder="Password"
-              value={formData.password}
-              onChange={handleChange}
-              required
-            />
-            <Eye className={styles.eyeIcon} size={20} />
-          </div>
+          <InputField
+            name="password"
+            type="password"
+            placeholder="Password"
+            icon={LockKeyhole}
+            value={formData.password}
+            onChange={handleChange}
+            required
+          />
 
           <div className={styles.row}>
-            <div className={styles.inputGroup}>
-              <input
-                type="text"
-                name="first_name"
-                placeholder="First name"
-                value={formData.first_name}
-                onChange={handleChange}
-                required
-              />
-            </div>
-            <div className={styles.inputGroup}>
-              <input
-                type="text"
-                name="last_name"
-                placeholder="Last name"
-                value={formData.last_name}
-                onChange={handleChange}
-                required
-              />
-            </div>
-          </div>
-
-          <div className={styles.inputGroup}>
-            <input
+            <InputField
+              name="first_name"
               type="text"
-              name="jobTitle"
-              placeholder="Position"
-              value={formData.jobTitle}
+              placeholder="First name"
+              value={formData.first_name}
               onChange={handleChange}
-              className={styles.withoutIcon}
+              required
+            />
+
+            <InputField
+              name="last_name"
+              type="text"
+              placeholder="Last name"
+              value={formData.last_name}
+              onChange={handleChange}
+              required
             />
           </div>
 
-          <div className={styles.inputGroup}>
-            <input
-              type="text"
-              name="company"
-              placeholder="Company"
-              value={formData.company}
-              onChange={handleChange}
-              className={styles.withoutIcon}
-            />
-          </div>
+          <InputField
+            name="jobTitle"
+            type="text"
+            placeholder="Position"
+            value={formData.jobTitle}
+            onChange={handleChange}
+            required
+          />
+
+          <InputField
+            name="company"
+            type="text"
+            placeholder="Company"
+            value={formData.company}
+            onChange={handleChange}
+            required
+          />
 
           <div className={styles.actionRow}>
             <Button

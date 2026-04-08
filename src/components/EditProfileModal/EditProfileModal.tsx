@@ -6,6 +6,7 @@ import type { User, UpdateUserData } from '../../types/users';
 import styles from './editProfileModal.module.scss';
 import defaultUserIcon from '../../assets/user-icon.svg';
 import { useBreakpoint } from '../../hooks/useBreakpoint';
+import { InputField } from '../InputField/InputField';
 
 interface EditProfileModalProps {
   user: User;
@@ -91,22 +92,52 @@ export const EditProfileModal = ({ user, onClose, onUpdate }: EditProfileModalPr
               <div className={styles.row}>
                 <div className={styles.field}>
                   <label>First name</label>
-                  <input name="first_name" value={formData.first_name} onChange={handleChange} />
+                  <InputField
+                    name="first_name"
+                    type="text"
+                    placeholder="First name"
+                    value={formData.first_name}
+                    onChange={handleChange}
+                    required
+                  />
                 </div>
                 <div className={styles.field}>
                   <label>Last name</label>
-                  <input name="last_name" value={formData.last_name} onChange={handleChange} />
+                  <InputField
+                    name="last_name"
+                    type="text"
+                    placeholder="Last name"
+                    value={formData.last_name}
+                    onChange={handleChange}
+                    required
+                  />
                 </div>
               </div>
 
               <div className={`${styles.field} ${styles.fullWidth}`}>
                 <label>Position</label>
-                <input name="jobTitle" value={formData.jobTitle} onChange={handleChange} disabled />
+                <InputField
+                  name="jobTitle"
+                  type="text"
+                  placeholder="Position"
+                  value={formData.jobTitle}
+                  onChange={handleChange}
+                  required
+                  disabled
+                />
               </div>
 
               <div className={`${styles.field} ${styles.fullWidth}`}>
                 <label>Company</label>
-                <input name="company" value={formData.company} onChange={handleChange} disabled />
+                <InputField
+                  name="company"
+                  type="text"
+                  placeholder="Company"
+                  value={formData.company}
+                  onChange={handleChange}
+                  required
+                  disabled
+                />
               </div>
             </div>
           </div>

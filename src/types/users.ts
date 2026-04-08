@@ -15,9 +15,9 @@ export interface User {
 }
 
 export interface UpdateUserData {
-  first_name?: string;
-  last_name?: string;
-  jobTitle?: string;
-  company?: string;
+  first_name: string;
+  last_name: string;
+  jobTitle: string;
+  company: string;
   avatar?: File | null;
 }
