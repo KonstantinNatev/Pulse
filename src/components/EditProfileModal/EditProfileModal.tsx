@@ -143,16 +143,16 @@ export const EditProfileModal = ({ user, onClose, onUpdate }: EditProfileModalPr
           </div>
 
           <div className={styles.footer}>
-            <button type="button" className={styles.cancelBtn} onClick={onClose}>
-              Cancel
-            </button>
-
             <Button
               text={isLoading ? 'Saving...' : 'Save changes'}
               variant="primary"
               type="submit"
               disabled={isLoading}
             />
+
+            <button type="button" className={styles.cancelBtn} onClick={onClose}>
+              Cancel
+            </button>
           </div>
         </form>
       </div>
