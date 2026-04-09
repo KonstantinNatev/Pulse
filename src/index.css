@@ -1,13 +1,13 @@
-html {
-  scrollbar-gutter: stable;
-}
-
 body {
   width: 100%;
   margin: 0;
   padding: 0;
   box-sizing: border-box;
   overflow-x: hidden;
+
+  font-family: 'Roboto', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 
   p {
     /* Preserves line breaks and spaces from user input */
