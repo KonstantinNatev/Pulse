@@ -5,12 +5,12 @@ import styles from './Login.module.scss';
 import { loginUser } from '../../services/auth.service';
 import { useContext, useState, type ChangeEvent, type FormEvent } from 'react';
 import defaultUserIcon from '../../assets/user-icon.svg';
-import { AuthContext } from '../../context/AuthContext';
+import { AppContext } from '../../context/AppContext';
 import { useBreakpoint } from '../../hooks/useBreakpoint';
 import { InputField } from '../InputField/InputField';
 
 export const Login = () => {
-  const { refreshUser } = useContext(AuthContext);
+  const { refreshUser } = useContext(AppContext);
   const navigate = useNavigate();
 
   const breakpoint = useBreakpoint();

@@ -1,11 +1,11 @@
 import { useContext } from 'react';
 import styles from './ProfileCard.module.scss';
 import { PencilLine } from 'lucide-react';
-import { AuthContext } from '../../context/AuthContext';
+import { AppContext } from '../../context/AppContext';
 import defaultUserIcon from '../../assets/user-icon.svg';
 
 export const ProfileCard = () => {
-  const { user, setIsEditModalOpen, stats } = useContext(AuthContext);
+  const { user, setIsEditModalOpen, stats } = useContext(AppContext);
 
   if (!user) {
     return <aside className={`${styles.sidebar} ${styles.loading}`}>Loading...</aside>;

@@ -4,7 +4,7 @@ import type { User } from '../types/users';
 import type { UserStats } from '../types/posts';
 import { getUserStats } from '../services/posts.service';
 
-interface AuthContextType {
+interface AppContextType {
   user: User | null;
   stats: UserStats;
   isLoading: boolean;
@@ -14,7 +14,7 @@ interface AuthContextType {
   refreshUser: () => Promise<void>;
 }
 
-const AuthContext = createContext<AuthContextType>({
+const AppContext = createContext<AppContextType>({
   user: null,
   stats: { postCount: 0, likeCount: 0 },
   isLoading: true,
@@ -24,7 +24,7 @@ const AuthContext = createContext<AuthContextType>({
   refreshUser: async () => {},
 });
 
-function AuthProvider({ children }: { children: ReactNode }) {
+function AppProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
   const [stats, setStats] = useState<UserStats>({ postCount: 0, likeCount: 0 });
   const [isEditModalOpen, setIsEditModalOpen] = useState(false);
@@ -60,7 +60,7 @@ function AuthProvider({ children }: { children: ReactNode }) {
   }, []);
 
   return (
-    <AuthContext.Provider
+    <AppContext.Provider
       value={{
         user,
         stats,
@@ -72,8 +72,8 @@ function AuthProvider({ children }: { children: ReactNode }) {
       }}
     >
       {children}
-    </AuthContext.Provider>
+    </AppContext.Provider>
   );
 }
 
-export { AuthContext, AuthProvider };
+export { AppContext, AppProvider };

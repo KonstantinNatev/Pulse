@@ -7,11 +7,11 @@ import { Login } from './components/Login/Login';
 import { Feed } from './components/Feed/Feed';
 import { ProtectedRoute } from './components/ProtectedRoute/ProtectedRoute';
 import { NotFound } from './components/NotFound/NotFound';
-import { AuthProvider } from './context/AuthContext';
+import { AppProvider } from './context/AppContext';
 
 function App() {
   return (
-    <AuthProvider>
+    <AppProvider>
       <BrowserRouter>
         <Routes>
           <Route element={<Layout />}>
@@ -30,7 +30,7 @@ function App() {
           </Route>
         </Routes>
       </BrowserRouter>
-    </AuthProvider>
+    </AppProvider>
   );
 }
 

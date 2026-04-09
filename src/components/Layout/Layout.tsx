@@ -5,7 +5,7 @@ import bottomRectangle from '../../assets/bottom-rectangle.svg';
 import { ChevronDown, LogOut, MoreHorizontal, UserCircle } from 'lucide-react';
 import { useContext, useState } from 'react';
 import { logout } from '../../services/auth.service';
-import { AuthContext } from '../../context/AuthContext';
+import { AppContext } from '../../context/AppContext';
 import { EditProfileModal } from '../EditProfileModal/EditProfileModal';
 import logo from '../../assets/logo.svg';
 import defaultUserIcon from '../../assets/user-icon.svg';
@@ -13,7 +13,7 @@ import { useBreakpoint } from '../../hooks/useBreakpoint';
 
 export const Layout = () => {
   const { user, setUser, isEditModalOpen, setIsEditModalOpen, refreshUser } =
-    useContext(AuthContext);
+    useContext(AppContext);
 
   const breakpoint = useBreakpoint();
   const isMobile = breakpoint === 'xs' || breakpoint === 'sm';

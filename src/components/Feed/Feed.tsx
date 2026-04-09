@@ -6,14 +6,14 @@ import { PostCard } from '../PostCard/PostCard';
 import { ProfileCard } from '../ProfileCard/ProfileCard';
 import styles from './Feed.module.scss';
 import { Button } from '../Button/Button';
-import { AuthContext } from '../../context/AuthContext';
+import { AppContext } from '../../context/AppContext';
 import { useBreakpoint } from '../../hooks/useBreakpoint';
 import { PostSkeleton } from '../Skeleton/PostSkeleton';
 import { CreatePostSkeleton } from '../Skeleton/CreatePostSkeleton';
 import { ProfileSkeleton } from '../Skeleton/ProfileSkeleton';
 
 export const Feed = () => {
-  const { refreshUser } = useContext(AuthContext);
+  const { refreshUser } = useContext(AppContext);
   const breakpoint = useBreakpoint();
   const isMobile = breakpoint === 'xs' || breakpoint === 'sm';
 

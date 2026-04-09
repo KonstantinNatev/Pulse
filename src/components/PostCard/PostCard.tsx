@@ -5,7 +5,7 @@ import styles from './PostCard.module.scss';
 import { ThumbsUp } from 'lucide-react';
 import defaultUserIcon from '../../assets/user-icon.svg';
 import { formatDistanceToNow } from 'date-fns';
-import { AuthContext } from '../../context/AuthContext';
+import { AppContext } from '../../context/AppContext';
 import { useBreakpoint } from '../../hooks/useBreakpoint';
 
 interface PostCardProps {
@@ -13,7 +13,7 @@ interface PostCardProps {
 }
 
 export const PostCard = ({ post }: PostCardProps) => {
-  const { refreshUser } = useContext(AuthContext);
+  const { refreshUser } = useContext(AppContext);
   const breakpoint = useBreakpoint();
   const isMobile = breakpoint === 'xs' || breakpoint === 'sm';
 
