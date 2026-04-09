@@ -1,7 +1,7 @@
 import { useContext, useState } from 'react';
 import { dislikePost, likePost } from '../../services/posts.service';
 import type { Post } from '../../types/posts';
-import styles from './postCard.module.scss';
+import styles from './PostCard.module.scss';
 import { ThumbsUp } from 'lucide-react';
 import defaultUserIcon from '../../assets/user-icon.svg';
 import { formatDistanceToNow } from 'date-fns';

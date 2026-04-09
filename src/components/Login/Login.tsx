@@ -1,7 +1,7 @@
 import { Link, useNavigate } from 'react-router-dom';
 import { ArrowLeft, User, LockKeyhole } from 'lucide-react';
 import { Button } from '../../components/Button/Button';
-import styles from './login.module.scss';
+import styles from './Login.module.scss';
 import { loginUser } from '../../services/auth.service';
 import { useContext, useState, type ChangeEvent, type FormEvent } from 'react';
 import defaultUserIcon from '../../assets/user-icon.svg';
@@ -21,7 +21,7 @@ export const Login = () => {
     password: '',
   });
 
-  const [error, setError] = useState(null);
+  const [error, setError] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(false);
 
   const handleChange = (e: ChangeEvent<HTMLInputElement>) => {
@@ -46,7 +46,7 @@ export const Login = () => {
       console.log('Login successful');
       navigate('/feed');
     } catch (err) {
-      setError(err);
+      setError(err as string);
     } finally {
       setIsLoading(false);
     }

@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import styles from './welcome.module.scss';
+import styles from './Welcome.module.scss';
 import waveEmoji from '../../assets/wave-emoji.svg';
 import { Button } from '../Button/Button';
 import { useBreakpoint } from '../../hooks/useBreakpoint';

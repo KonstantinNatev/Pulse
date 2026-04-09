@@ -1,5 +1,5 @@
 import { Outlet, useNavigate } from 'react-router-dom';
-import styles from './layout.module.scss';
+import styles from './Layout.module.scss';
 import topRectangle from '../../assets/top-rectangle.svg';
 import bottomRectangle from '../../assets/bottom-rectangle.svg';
 import { ChevronDown, LogOut, MoreHorizontal, UserCircle } from 'lucide-react';
@@ -17,8 +17,6 @@ export const Layout = () => {
 
   const breakpoint = useBreakpoint();
   const isMobile = breakpoint === 'xs' || breakpoint === 'sm';
-
-  console.log('isMobile', isMobile, breakpoint);
 
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const navigate = useNavigate();

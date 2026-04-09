@@ -3,7 +3,7 @@ import { Camera } from 'lucide-react';
 import { Button } from '../Button/Button';
 import { updateUser } from '../../services/users.services';
 import type { User, UpdateUserData } from '../../types/users';
-import styles from './editProfileModal.module.scss';
+import styles from './EditProfileModal.module.scss';
 import defaultUserIcon from '../../assets/user-icon.svg';
 import { useBreakpoint } from '../../hooks/useBreakpoint';
 import { InputField } from '../InputField/InputField';

@@ -23,6 +23,9 @@
     flex-direction: column;
     gap: 24px;
     padding: 22px 0;
+    // this is need to fix the load more button in down side of the screen
+    min-height: calc(100vh - 110px);
+    box-sizing: border-box;
 
     .postsContainer {
       display: flex;
@@ -31,8 +34,7 @@
     }
 
     .loadMoreBtn {
-      margin: 0 auto;
-      display: block;
+      margin: auto auto 0 auto;
     }
   }
 
@@ -41,7 +43,8 @@
 
     .mainCol {
       max-width: 100%;
-      gap: 8px;
+      gap: 22px;
+      padding: 0;
 
       .postsContainer {
         gap: 8px;

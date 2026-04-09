@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type ChangeEvent } from 'react';
 import { Button } from '../Button/Button';
-import styles from './createPost.module.scss';
+import styles from './CreatePost.module.scss';
 import { createPost } from '../../services/posts.service';
 import DOMPurify from 'dompurify';
 import { useBreakpoint } from '../../hooks/useBreakpoint';
@@ -81,7 +81,7 @@ export const CreatePost = ({ onPostCreated, isOpen, onClose }: CreatePostProps) 
 
           <div className={styles.mobileBody}>
             <textarea
-              placeholder="Tell the world about your day..."
+              placeholder="Share something to the community..."
               value={content}
               onChange={changeContentHandler}
               disabled={isLoading}

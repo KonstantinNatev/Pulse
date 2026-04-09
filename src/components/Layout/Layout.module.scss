@@ -200,6 +200,12 @@
       width: 350px;
     }
 
+    .mainContent {
+      .innerContainer {
+        justify-content: flex-start;
+      }
+    }
+
     .footer {
       padding: 16px;
       font-size: 10px;

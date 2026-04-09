@@ -1,7 +1,7 @@
 import { Link, useNavigate } from 'react-router-dom';
 import { ArrowLeft, User, LockKeyhole } from 'lucide-react';
 import { Button } from '../../components/Button/Button';
-import styles from './register.module.scss';
+import styles from './Register.module.scss';
 import { useState, type ChangeEvent, type FormEvent } from 'react';
 import { registerUser } from '../../services/auth.service';
 import { useBreakpoint } from '../../hooks/useBreakpoint';
@@ -39,7 +39,7 @@ export const Register = () => {
 
       navigate('/feed');
     } catch (err) {
-      setError(err);
+      setError(err as string);
     } finally {
       setIsLoading(false);
     }

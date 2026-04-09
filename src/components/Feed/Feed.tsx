@@ -4,10 +4,13 @@ import type { Post } from '../../types/posts';
 import { CreatePost } from '../CreatePost/CreatePost';
 import { PostCard } from '../PostCard/PostCard';
 import { ProfileCard } from '../ProfileCard/ProfileCard';
-import styles from './feed.module.scss';
+import styles from './Feed.module.scss';
 import { Button } from '../Button/Button';
 import { AuthContext } from '../../context/AuthContext';
 import { useBreakpoint } from '../../hooks/useBreakpoint';
+import { PostSkeleton } from '../Skeleton/PostSkeleton';
+import { CreatePostSkeleton } from '../Skeleton/CreatePostSkeleton';
+import { ProfileSkeleton } from '../Skeleton/ProfileSkeleton';
 
 export const Feed = () => {
   const { refreshUser } = useContext(AuthContext);
@@ -61,25 +64,25 @@ export const Feed = () => {
   return (
     <div className={`${styles.feedLayout} ${isMobile ? styles.mobile : ''}`}>
       {!isMobile && (
-        <div className={styles.leftCol}>
-          <ProfileCard />
-        </div>
+        <div className={styles.leftCol}>{isLoading ? <ProfileSkeleton /> : <ProfileCard />}</div>
       )}
 
       <div className={styles.mainCol}>
-        <CreatePost
-          onPostCreated={handleRefresh}
-          isOpen={showCreatePost}
-          onClose={() => setShowCreatePost(false)}
-        />
+        {isLoading && !isMobile ? (
+          <CreatePostSkeleton />
+        ) : (
+          <CreatePost
+            onPostCreated={handleRefresh}
+            isOpen={showCreatePost}
+            onClose={() => setShowCreatePost(false)}
+          />
+        )}
         <div className={styles.postsContainer}>
-          {isLoading ? (
-            <p>Loading posts...</p>
-          ) : (
-            posts.map((post: Post) => <PostCard key={post.id} post={post} />)
-          )}
+          {isLoading
+            ? [...Array(5)].map((_, index) => <PostSkeleton key={index} />)
+            : posts.map((post: Post) => <PostCard key={post.id} post={post} />)}
         </div>
-        {hasMore && (
+        {!isLoading && hasMore && (
           <Button
             text={isMoreLoading ? 'Loading...' : 'Load more'}
             variant="primary"

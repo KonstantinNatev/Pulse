@@ -1,5 +1,5 @@
 import { useContext } from 'react';
-import styles from './profileCard.module.scss';
+import styles from './ProfileCard.module.scss';
 import { PencilLine } from 'lucide-react';
 import { AuthContext } from '../../context/AuthContext';
 import defaultUserIcon from '../../assets/user-icon.svg';
