@@ -3,7 +3,7 @@ import styles from './layout.module.scss';
 import topRectangle from '../../assets/top-rectangle.svg';
 import bottomRectangle from '../../assets/bottom-rectangle.svg';
 import { ChevronDown, LogOut, MoreHorizontal, UserCircle } from 'lucide-react';
-import { useContext, useEffect, useState } from 'react';
+import { useContext, useState } from 'react';
 import { logout } from '../../services/auth.service';
 import { AuthContext } from '../../context/AuthContext';
 import { EditProfileModal } from '../EditProfileModal/EditProfileModal';
@@ -34,19 +34,6 @@ export const Layout = () => {
       setIsMenuOpen(false);
     }
   };
-
-  useEffect(() => {
-    if (isMenuOpen && isMobile) {
-      document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = 'unset';
-    }
-
-    // Cleanup функция, която връща скрола, ако компонентът се демнтира
-    return () => {
-      document.body.style.overflow = 'unset';
-    };
-  }, [isMenuOpen, isMobile]);
 
   return (
     <div className={`${styles.wrapper} ${isMobile ? styles.mobile : ''}`}>
