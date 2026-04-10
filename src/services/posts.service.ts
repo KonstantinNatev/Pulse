@@ -1,56 +1,54 @@
+import api from './api';
+import { AxiosError } from 'axios';
 import type { PostsResponse, Post, UserStats } from '../types/posts';
-import axios, { AxiosError } from 'axios';
-import type { ApiError } from './error';
+import type { ApiError } from '../types/error';
 
-const BASE_URL = `${import.meta.env.VITE_API_BASE_URL}/api/posts`;
+const handleApiError = (error: unknown, defaultMessage: string) => {
+  const err = error as AxiosError<ApiError>;
+  return err.response?.data?.message || defaultMessage;
+};
 
 export const getPosts = async (limit: number, offset: number): Promise<PostsResponse> => {
   try {
-    const response = await axios.get<PostsResponse>(BASE_URL, {
+    const response = await api.get<PostsResponse>('/api/posts', {
       params: { limit, offset },
-      withCredentials: true,
     });
     return response.data;
-  } catch (error: unknown) {
-    const err = error as AxiosError<ApiError>;
-    throw err.response?.data?.message || 'Get posts failed';
+  } catch (error) {
+    throw handleApiError(error, 'Get posts failed');
   }
 };
 
 export const createPost = async (content: string): Promise<Post> => {
   try {
-    const response = await axios.post<Post>(BASE_URL, { content }, { withCredentials: true });
+    const response = await api.post<Post>('/api/posts', { content });
     return response.data;
-  } catch (error: unknown) {
-    const err = error as AxiosError<ApiError>;
-    throw err.response?.data?.message || 'Create post failed';
+  } catch (error) {
+    throw handleApiError(error, 'Create post failed');
   }
 };
 
 export const likePost = async (postId: number): Promise<void> => {
   try {
-    await axios.post(`${BASE_URL}/${postId}/like`, {}, { withCredentials: true });
-  } catch (error: unknown) {
-    const err = error as AxiosError<ApiError>;
-    throw err.response?.data?.message || 'Like post failed';
+    await api.post(`/api/posts/${postId}/like`);
+  } catch (error) {
+    throw handleApiError(error, 'Like post failed');
   }
 };
 
 export const dislikePost = async (postId: number): Promise<void> => {
   try {
-    await axios.post(`${BASE_URL}/${postId}/dislike`, {}, { withCredentials: true });
-  } catch (error: unknown) {
-    const err = error as AxiosError<ApiError>;
-    throw err.response?.data?.message || 'Dislike post failed';
+    await api.post(`/api/posts/${postId}/dislike`);
+  } catch (error) {
+    throw handleApiError(error, 'Dislike post failed');
   }
 };
 
 export const getUserStats = async (): Promise<UserStats> => {
   try {
-    const response = await axios.get<UserStats>(`${BASE_URL}/me/info`, { withCredentials: true });
+    const response = await api.get<UserStats>('/api/posts/me/info');
     return response.data;
-  } catch (error: unknown) {
-    const err = error as AxiosError<ApiError>;
-    throw err.response?.data?.message || 'Get stats failed';
+  } catch (error) {
+    throw handleApiError(error, 'Get stats failed');
   }
 };

@@ -24,7 +24,7 @@ export const CreatePost = ({ onPostCreated, isOpen, onClose }: CreatePostProps) 
   };
 
   const handlePostSubmit = async () => {
-    // Sanitize from SQL injection
+    // Sanitize from XSS injection
     const cleanContent = DOMPurify.sanitize(content).trim();
 
     if (!cleanContent) return;
@@ -42,6 +42,10 @@ export const CreatePost = ({ onPostCreated, isOpen, onClose }: CreatePostProps) 
       alert('Something went wrong. Please try again.');
     } finally {
       setIsLoading(false);
+
+      if (isMobile) {
+        onClose(false);
+      }
     }
   };
 

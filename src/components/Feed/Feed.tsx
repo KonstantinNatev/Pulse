@@ -61,6 +61,21 @@ export const Feed = () => {
     fetchPosts(1, false);
   }, []);
 
+  useEffect(() => {
+    const handleGlobalRefresh = () => {
+      console.log('Profile update detected, refreshing feed...');
+      handleRefresh(); // Извикваме твоята функция за презареждане
+    };
+
+    // Абонираме се за събитието
+    window.addEventListener('profileUpdated', handleGlobalRefresh);
+
+    // Важно: премахваме слушателя, когато компонентът се унищожи
+    return () => {
+      window.removeEventListener('profileUpdated', handleGlobalRefresh);
+    };
+  }, []); // Празен масив, за да се закачи само веднъж при зареждане
+
   return (
     <div className={`${styles.feedLayout} ${isMobile ? styles.mobile : ''}`}>
       {!isMobile && (

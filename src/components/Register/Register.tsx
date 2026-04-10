@@ -2,13 +2,16 @@ import { Link, useNavigate } from 'react-router-dom';
 import { ArrowLeft, User, LockKeyhole } from 'lucide-react';
 import { Button } from '../../components/Button/Button';
 import styles from './Register.module.scss';
-import { useState, type ChangeEvent, type FormEvent } from 'react';
+import { useContext, useState, type ChangeEvent, type FormEvent } from 'react';
 import { registerUser } from '../../services/auth.service';
 import { useBreakpoint } from '../../hooks/useBreakpoint';
 import { InputField } from '../InputField/InputField';
+import { AppContext } from '../../context/AppContext';
 
 export const Register = () => {
+  const { refreshUser } = useContext(AppContext);
   const navigate = useNavigate();
+
   const [formData, setFormData] = useState({
     email: '',
     password: '',
@@ -36,6 +39,8 @@ export const Register = () => {
     try {
       const response = await registerUser(formData);
       console.log('Registration successful:', response.message);
+
+      await refreshUser();
 
       navigate('/feed');
     } catch (err) {

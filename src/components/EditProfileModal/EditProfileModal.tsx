@@ -45,10 +45,9 @@ export const EditProfileModal = ({ user, onClose, onUpdate }: EditProfileModalPr
     e.preventDefault();
     setIsLoading(true);
     try {
-      console.log('formData', formData);
-
       await updateUser(formData);
       onUpdate();
+      window.dispatchEvent(new Event('profileUpdated'));
       onClose();
     } catch (err) {
       console.error('Update failed', err);
