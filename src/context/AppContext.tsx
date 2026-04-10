@@ -1,8 +1,10 @@
-import { createContext, useState, useEffect, type ReactNode } from 'react';
+import { createContext, useState, useEffect, type ReactNode, useCallback, useMemo } from 'react';
+
 import { getUser } from '../services/users.services';
+import { getUserStats } from '../services/posts.service';
+
 import type { User } from '../types/users';
 import type { UserStats } from '../types/posts';
-import { getUserStats } from '../services/posts.service';
 
 interface AppContextType {
   user: User | null;
@@ -30,7 +32,8 @@ function AppProvider({ children }: { children: ReactNode }) {
   const [isEditModalOpen, setIsEditModalOpen] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
 
-  const refreshUser = async () => {
+  // useCallback prevents the function from being re-created on every render
+  const refreshUser = useCallback(async () => {
     setIsLoading(true);
     try {
       const userData = await getUser();
@@ -41,11 +44,11 @@ function AppProvider({ children }: { children: ReactNode }) {
     } catch (error) {
       setUser(null);
       localStorage.removeItem('token');
-      console.error('Authentication failed:', error);
+      console.error('Authentication check failed:', error);
     } finally {
       setIsLoading(false);
     }
-  };
+  }, []);
 
   useEffect(() => {
     const token = localStorage.getItem('token');
@@ -59,21 +62,22 @@ function AppProvider({ children }: { children: ReactNode }) {
     refreshUser();
   }, []);
 
-  return (
-    <AppContext.Provider
-      value={{
-        user,
-        stats,
-        isEditModalOpen,
-        isLoading,
-        setUser,
-        setIsEditModalOpen,
-        refreshUser,
-      }}
-    >
-      {children}
-    </AppContext.Provider>
+  // useMemo ensures that components consuming the context only re-render
+  // when the actual data changes.
+  const value = useMemo(
+    () => ({
+      user,
+      stats,
+      isEditModalOpen,
+      isLoading,
+      setUser,
+      setIsEditModalOpen,
+      refreshUser,
+    }),
+    [user, stats, isEditModalOpen, isLoading, refreshUser]
   );
+
+  return <AppContext.Provider value={value}>{children}</AppContext.Provider>;
 }
 
 export { AppContext, AppProvider };

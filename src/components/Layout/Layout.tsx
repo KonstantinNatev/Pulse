@@ -1,25 +1,28 @@
+import { useContext, useState } from 'react';
 import { Outlet, useNavigate } from 'react-router-dom';
+import { ChevronDown, LogOut, MoreHorizontal, UserCircle } from 'lucide-react';
+
+import { AppContext } from '../../context/AppContext';
+import { logout } from '../../services/auth.service';
+import { useBreakpoint } from '../../hooks/useBreakpoint';
+
+import { EditProfileModal } from '../EditProfileModal/EditProfileModal';
+
 import styles from './Layout.module.scss';
+import defaultUserIcon from '../../assets/user-icon.svg';
+import logo from '../../assets/logo.svg';
 import topRectangle from '../../assets/top-rectangle.svg';
 import bottomRectangle from '../../assets/bottom-rectangle.svg';
-import { ChevronDown, LogOut, MoreHorizontal, UserCircle } from 'lucide-react';
-import { useContext, useState } from 'react';
-import { logout } from '../../services/auth.service';
-import { AppContext } from '../../context/AppContext';
-import { EditProfileModal } from '../EditProfileModal/EditProfileModal';
-import logo from '../../assets/logo.svg';
-import defaultUserIcon from '../../assets/user-icon.svg';
-import { useBreakpoint } from '../../hooks/useBreakpoint';
 
 export const Layout = () => {
   const { user, setUser, isEditModalOpen, setIsEditModalOpen, refreshUser } =
     useContext(AppContext);
-
   const breakpoint = useBreakpoint();
-  const isMobile = breakpoint === 'xs' || breakpoint === 'sm';
+  const navigate = useNavigate();
 
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const navigate = useNavigate();
+
+  const isMobile = breakpoint === 'xs' || breakpoint === 'sm';
 
   const handleLogout = () => {
     try {
@@ -35,6 +38,7 @@ export const Layout = () => {
 
   return (
     <div className={`${styles.wrapper} ${isMobile ? styles.mobile : ''}`}>
+      {/* Responsive header and user menu trigger */}
       <header className={styles.header}>
         <div className={styles.headerContent}>
           {isMobile && <div className={styles.placeholder} />}
@@ -88,6 +92,7 @@ export const Layout = () => {
       <img src={topRectangle} alt="" className={styles.topRectangle} />
       <img src={bottomRectangle} alt="" className={styles.bottomRectangle} />
 
+      {/* Main content area using Outlet for nested routing */}
       <main className={styles.mainContent}>
         <div className={styles.innerContainer}>
           <Outlet />
@@ -99,6 +104,7 @@ export const Layout = () => {
         without our written permission.
       </footer>
 
+      {/* Global Edit Profile Modal controlled via AppContext */}
       {isEditModalOpen && user && (
         <EditProfileModal
           user={user}

@@ -1,21 +1,26 @@
-import { useState, useEffect, useContext } from 'react';
+import { useState, useEffect, useContext, useCallback } from 'react';
+
+import { AppContext } from '../../context/AppContext';
+import { useBreakpoint } from '../../hooks/useBreakpoint';
 import { getPosts } from '../../services/posts.service';
+
 import type { Post } from '../../types/posts';
+
 import { CreatePost } from '../CreatePost/CreatePost';
 import { PostCard } from '../PostCard/PostCard';
 import { ProfileCard } from '../ProfileCard/ProfileCard';
-import styles from './Feed.module.scss';
 import { Button } from '../Button/Button';
-import { AppContext } from '../../context/AppContext';
-import { useBreakpoint } from '../../hooks/useBreakpoint';
 import { PostSkeleton } from '../Skeleton/PostSkeleton';
 import { CreatePostSkeleton } from '../Skeleton/CreatePostSkeleton';
 import { ProfileSkeleton } from '../Skeleton/ProfileSkeleton';
 
+import styles from './Feed.module.scss';
+
+const ITEMS_LIMIT = 10;
+
 export const Feed = () => {
   const { refreshUser } = useContext(AppContext);
   const breakpoint = useBreakpoint();
-  const isMobile = breakpoint === 'xs' || breakpoint === 'sm';
 
   const [posts, setPosts] = useState<Post[]>([]);
   const [page, setPage] = useState(1);
@@ -23,7 +28,8 @@ export const Feed = () => {
   const [isMoreLoading, setIsMoreLoading] = useState<boolean>(false);
   const [hasMore, setHasMore] = useState<boolean>(true);
   const [showCreatePost, setShowCreatePost] = useState<boolean>(false);
-  const ITEMS_LIMIT = 10;
+
+  const isMobile = breakpoint === 'xs' || breakpoint === 'sm';
 
   const fetchPosts = async (targetPage: number, append: boolean) => {
     try {
@@ -51,15 +57,24 @@ export const Feed = () => {
     fetchPosts(nextPage, true);
   };
 
-  const handleRefresh = () => {
+  // Wrapped in useCallback to prevent unnecessary re-renders of child components
+  // that receive this function as a prop.
+  const handleRefresh = useCallback(() => {
     setPage(1);
     fetchPosts(1, false);
     refreshUser();
-  };
+  }, [refreshUser]);
 
   useEffect(() => {
     fetchPosts(1, false);
   }, []);
+
+  // Sync feed with profile updates from other components
+  useEffect(() => {
+    const handleGlobalRefresh = () => handleRefresh();
+    window.addEventListener('profileUpdated', handleGlobalRefresh);
+    return () => window.removeEventListener('profileUpdated', handleGlobalRefresh);
+  }, [handleRefresh]);
 
   return (
     <div className={`${styles.feedLayout} ${isMobile ? styles.mobile : ''}`}>

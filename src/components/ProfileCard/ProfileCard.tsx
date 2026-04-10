@@ -1,7 +1,9 @@
 import { useContext } from 'react';
-import styles from './ProfileCard.module.scss';
 import { PencilLine } from 'lucide-react';
+
 import { AppContext } from '../../context/AppContext';
+
+import styles from './ProfileCard.module.scss';
 import defaultUserIcon from '../../assets/user-icon.svg';
 
 export const ProfileCard = () => {

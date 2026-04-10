@@ -1,64 +1,51 @@
-import axios, { AxiosError } from 'axios';
+import { AxiosError } from 'axios';
+
 import type { RegisterData, AuthResponse, LoginData, ChangePasswordData } from '../types/auth';
-import type { ApiError } from './error';
+import type { ApiError } from '../types/error';
+
+import api from './api';
+
+const handleApiError = (error: unknown, defaultMessage: string) => {
+  const err = error as AxiosError<ApiError>;
+  throw err.response?.data?.message || defaultMessage;
+};
 
 export const registerUser = async (data: RegisterData): Promise<AuthResponse> => {
   try {
-    const response = await axios.post(
-      `${import.meta.env.VITE_API_BASE_URL}/api/auth/register`,
-      data,
-      { withCredentials: true }
-    );
+    const response = await api.post<AuthResponse>('/api/auth/register', data);
     localStorage.setItem('token', response.data.token);
-
     return response.data;
-  } catch (error: unknown) {
-    const err = error as AxiosError<ApiError>;
-    throw err.response?.data?.message || 'Registration failed';
+  } catch (error) {
+    throw handleApiError(error, 'Registration failed');
   }
 };
 
 export const loginUser = async (data: LoginData): Promise<AuthResponse> => {
   try {
-    const response = await axios.post(`${import.meta.env.VITE_API_BASE_URL}/api/auth/login`, data, {
-      withCredentials: true,
-    });
+    const response = await api.post<AuthResponse>('/api/auth/login', data);
     localStorage.setItem('token', response.data.token);
-
     return response.data;
-  } catch (error: unknown) {
-    const err = error as AxiosError<ApiError>;
-    throw err.response?.data?.message || 'Login failed';
+  } catch (error) {
+    throw handleApiError(error, 'Login failed');
   }
 };
 
-export const logout = async () => {
+export const logout = async (): Promise<void> => {
   try {
-    await axios.post(
-      `${import.meta.env.VITE_API_BASE_URL}/api/auth/logout`,
-      {},
-      { withCredentials: true }
-    );
+    await api.post('/api/auth/logout');
+  } catch (error) {
+    console.error('Logout request failed', error);
+  } finally {
+    // Always we need to remove the token even the server throw error
     localStorage.removeItem('token');
-  } catch (error: unknown) {
-    const err = error as AxiosError<ApiError>;
-    throw err.response?.data?.message || 'Logout failed';
   }
 };
 
 export const changePassword = async (data: ChangePasswordData) => {
   try {
-    const response = await axios.post(
-      `${import.meta.env.VITE_API_BASE_URL}/api/auth/change-password`,
-      data,
-      { withCredentials: true }
-    );
-
-    console.warn('response', response);
-
+    const response = await api.post('/api/auth/change-password', data);
     return response.data;
-  } catch (error: unknown) {
-    const err = error as AxiosError<ApiError>;
-    throw err.response?.data?.message || 'Change password failed';
+  } catch (error) {
+    throw handleApiError(error, 'Change password failed');
   }
 };

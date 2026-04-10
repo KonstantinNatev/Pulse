@@ -1,12 +1,16 @@
-import { useState, useRef, type ChangeEvent } from 'react';
+import { useState, useRef, type ChangeEvent, useEffect } from 'react';
 import { Camera } from 'lucide-react';
-import { Button } from '../Button/Button';
+
 import { updateUser } from '../../services/users.services';
+import { useBreakpoint } from '../../hooks/useBreakpoint';
+
 import type { User, UpdateUserData } from '../../types/users';
+
+import { Button } from '../Button/Button';
+import { InputField } from '../InputField/InputField';
+
 import styles from './EditProfileModal.module.scss';
 import defaultUserIcon from '../../assets/user-icon.svg';
-import { useBreakpoint } from '../../hooks/useBreakpoint';
-import { InputField } from '../InputField/InputField';
 
 interface EditProfileModalProps {
   user: User;
@@ -16,7 +20,6 @@ interface EditProfileModalProps {
 
 export const EditProfileModal = ({ user, onClose, onUpdate }: EditProfileModalProps) => {
   const breakpoint = useBreakpoint();
-  const isMobile = breakpoint === 'xs' || breakpoint === 'sm';
 
   const [formData, setFormData] = useState<UpdateUserData>({
     first_name: user.first_name,
@@ -28,6 +31,8 @@ export const EditProfileModal = ({ user, onClose, onUpdate }: EditProfileModalPr
   const [previewUrl, setPreviewUrl] = useState<string | null>(user.profile?.avatar || null);
   const [isLoading, setIsLoading] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
+
+  const isMobile = breakpoint === 'xs' || breakpoint === 'sm';
 
   const handleChange = (e: ChangeEvent<HTMLInputElement>) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
@@ -45,10 +50,13 @@ export const EditProfileModal = ({ user, onClose, onUpdate }: EditProfileModalPr
     e.preventDefault();
     setIsLoading(true);
     try {
-      console.log('formData', formData);
-
       await updateUser(formData);
       onUpdate();
+
+      // Emit a global event to notify other distant components (like Feed)
+      // That profile data has changed
+      window.dispatchEvent(new Event('profileUpdated'));
+
       onClose();
     } catch (err) {
       console.error('Update failed', err);
@@ -56,6 +64,16 @@ export const EditProfileModal = ({ user, onClose, onUpdate }: EditProfileModalPr
       setIsLoading(false);
     }
   };
+
+  // Cleanup local object URLs to prevent memory leaks
+  // When the component unmounts or before a new preview is created.
+  useEffect(() => {
+    return () => {
+      if (previewUrl && previewUrl.startsWith('blob:')) {
+        URL.revokeObjectURL(previewUrl);
+      }
+    };
+  }, [previewUrl]);
 
   return (
     <div className={`${styles.overlay} ${isMobile ? styles.mobile : ''}`} onClick={onClose}>

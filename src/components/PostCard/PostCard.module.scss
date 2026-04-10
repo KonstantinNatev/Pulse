@@ -54,8 +54,9 @@
       line-height: 20px;
       color: #333;
       margin: 0;
+      white-space: pre-wrap;
+      word-break: break-word;
 
-      /* Limits the text to exactly 3 lines and hide them */
       display: -webkit-box;
       -webkit-line-clamp: 3;
       -webkit-box-orient: vertical;
@@ -63,8 +64,6 @@
 
       &.expanded {
         display: block;
-        /* Removes the line limit */
-        -webkit-line-clamp: unset;
       }
     }
 
