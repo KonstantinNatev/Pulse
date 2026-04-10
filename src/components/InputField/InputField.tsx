@@ -1,5 +1,6 @@
 import { useState, type ChangeEvent, type ElementType } from 'react';
 import { Eye, EyeOff } from 'lucide-react';
+
 import styles from './InputField.module.scss';
 
 interface InputFieldProps {

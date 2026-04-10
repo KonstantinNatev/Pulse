@@ -1,8 +1,11 @@
 import { Link } from 'react-router-dom';
+
+import { useBreakpoint } from '../../hooks/useBreakpoint';
+
+import { Button } from '../Button/Button';
+
 import styles from './Welcome.module.scss';
 import waveEmoji from '../../assets/wave-emoji.svg';
-import { Button } from '../Button/Button';
-import { useBreakpoint } from '../../hooks/useBreakpoint';
 
 export const Welcome = () => {
   const breakpoint = useBreakpoint();

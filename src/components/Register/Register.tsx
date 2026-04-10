@@ -1,16 +1,20 @@
+import { useContext, useState, type ChangeEvent, type FormEvent } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { ArrowLeft, User, LockKeyhole } from 'lucide-react';
-import { Button } from '../../components/Button/Button';
-import styles from './Register.module.scss';
-import { useContext, useState, type ChangeEvent, type FormEvent } from 'react';
+
 import { registerUser } from '../../services/auth.service';
 import { useBreakpoint } from '../../hooks/useBreakpoint';
-import { InputField } from '../InputField/InputField';
 import { AppContext } from '../../context/AppContext';
+
+import { Button } from '../../components/Button/Button';
+import { InputField } from '../InputField/InputField';
+
+import styles from './Register.module.scss';
 
 export const Register = () => {
   const { refreshUser } = useContext(AppContext);
   const navigate = useNavigate();
+  const breakpoint = useBreakpoint();
 
   const [formData, setFormData] = useState({
     email: '',
@@ -23,7 +27,7 @@ export const Register = () => {
 
   const [error, setError] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(false);
-  const breakpoint = useBreakpoint();
+
   const isMobile = breakpoint === 'xs' || breakpoint === 'sm';
 
   const handleChange = (e: ChangeEvent<HTMLInputElement>) => {
@@ -40,6 +44,7 @@ export const Register = () => {
       const response = await registerUser(formData);
       console.log('Registration successful:', response.message);
 
+      // Synchronize global user state before redirecting
       await refreshUser();
 
       navigate('/feed');

@@ -1,28 +1,30 @@
+import { useContext, useState, type ChangeEvent, type FormEvent } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { ArrowLeft, User, LockKeyhole } from 'lucide-react';
-import { Button } from '../../components/Button/Button';
-import styles from './Login.module.scss';
-import { loginUser } from '../../services/auth.service';
-import { useContext, useState, type ChangeEvent, type FormEvent } from 'react';
-import defaultUserIcon from '../../assets/user-icon.svg';
-import { AppContext } from '../../context/AppContext';
+
 import { useBreakpoint } from '../../hooks/useBreakpoint';
+import { AppContext } from '../../context/AppContext';
+import { loginUser } from '../../services/auth.service';
+
 import { InputField } from '../InputField/InputField';
+import { Button } from '../../components/Button/Button';
+
+import styles from './Login.module.scss';
+import defaultUserIcon from '../../assets/user-icon.svg';
 
 export const Login = () => {
   const { refreshUser } = useContext(AppContext);
   const navigate = useNavigate();
-
   const breakpoint = useBreakpoint();
-  const isMobile = breakpoint === 'xs' || breakpoint === 'sm';
 
   const [formData, setFormData] = useState({
     email: '',
     password: '',
   });
-
   const [error, setError] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(false);
+
+  const isMobile = breakpoint === 'xs' || breakpoint === 'sm';
 
   const handleChange = (e: ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
@@ -41,6 +43,7 @@ export const Login = () => {
         localStorage.setItem('token', response.token);
       }
 
+      // Refresh global user context after successful authentication
       await refreshUser();
 
       console.log('Login successful');

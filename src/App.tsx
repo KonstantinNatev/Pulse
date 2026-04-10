@@ -8,6 +8,7 @@ import { Feed } from './components/Feed/Feed';
 import { ProtectedRoute } from './components/ProtectedRoute/ProtectedRoute';
 import { NotFound } from './components/NotFound/NotFound';
 import { AppProvider } from './context/AppContext';
+import { PublicRoute } from './components/PublicRoute/PublicRoute';
 
 function App() {
   return (
@@ -15,10 +16,13 @@ function App() {
       <BrowserRouter>
         <Routes>
           <Route element={<Layout />}>
-            <Route path="/" element={<Navigate to="/welcome" replace />} />
-            <Route path="/welcome" element={<Welcome />} />
-            <Route path="/register" element={<Register />} />
-            <Route path="/login" element={<Login />} />
+            {/* Public Routes */}
+            <Route element={<PublicRoute />}>
+              <Route path="/" element={<Navigate to="/welcome" replace />} />
+              <Route path="/welcome" element={<Welcome />} />
+              <Route path="/register" element={<Register />} />
+              <Route path="/login" element={<Login />} />
+            </Route>
 
             {/* Protected Routes */}
             <Route element={<ProtectedRoute />}>

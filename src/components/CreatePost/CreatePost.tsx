@@ -1,9 +1,12 @@
-import { useEffect, useRef, useState, type ChangeEvent } from 'react';
-import { Button } from '../Button/Button';
-import styles from './CreatePost.module.scss';
-import { createPost } from '../../services/posts.service';
+import { useEffect, useLayoutEffect, useRef, useState, type ChangeEvent } from 'react';
 import DOMPurify from 'dompurify';
+
+import { createPost } from '../../services/posts.service';
 import { useBreakpoint } from '../../hooks/useBreakpoint';
+
+import { Button } from '../Button/Button';
+
+import styles from './CreatePost.module.scss';
 
 interface CreatePostProps {
   onPostCreated?: () => void;
@@ -12,11 +15,12 @@ interface CreatePostProps {
 }
 
 export const CreatePost = ({ onPostCreated, isOpen, onClose }: CreatePostProps) => {
+  const breakpoint = useBreakpoint();
+
   const [content, setContent] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
 
-  const breakpoint = useBreakpoint();
   const isMobile = breakpoint === 'xs' || breakpoint === 'sm';
 
   const changeContentHandler = (e: ChangeEvent<HTMLTextAreaElement>) => {
@@ -24,7 +28,7 @@ export const CreatePost = ({ onPostCreated, isOpen, onClose }: CreatePostProps) 
   };
 
   const handlePostSubmit = async () => {
-    // Sanitize from XSS injection
+    // Sanitize input to prevent XSS attacks before processing.
     const cleanContent = DOMPurify.sanitize(content).trim();
 
     if (!cleanContent) return;
@@ -39,7 +43,6 @@ export const CreatePost = ({ onPostCreated, isOpen, onClose }: CreatePostProps) 
       }
     } catch (error) {
       console.error('Failed to create post:', error);
-      alert('Something went wrong. Please try again.');
     } finally {
       setIsLoading(false);
 
@@ -49,16 +52,18 @@ export const CreatePost = ({ onPostCreated, isOpen, onClose }: CreatePostProps) 
     }
   };
 
-  useEffect(() => {
+  // Dynamically adjusts textarea height based on content to ensure all text is visible
+  useLayoutEffect(() => {
     const textarea = textareaRef.current;
     if (textarea) {
-      textarea.style.height = '0px';
+      textarea.style.height = 'auto';
       textarea.style.height = `${textarea.scrollHeight}px`;
     }
   }, [content]);
 
   useEffect(() => {
-    // This prevents the mobile-only modal from staying stuck on the screen if the user rotates their device
+    // Ensures the mobile-only modal is cleared if the user
+    // Resizes the browser to a desktop resolution, preventing UI inconsistencies.
     // For example Iphone 14 Pro Max
     if (!isMobile && isOpen) {
       onClose(false);
