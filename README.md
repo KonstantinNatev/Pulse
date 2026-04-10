@@ -1,6 +1,6 @@
 # Sharebook
 
-## ✨ Key Features
+## Key Features
 
 - **Secure Authentication Flow**: Full session management using JWT tokens with automatic redirection and route guarding.
 - **Optimistic UI Updates**: Instant feedback on post interactions (e.g., liking/unliking). The UI updates immediately and reverts to the previous state automatically in case of server failure.
