@@ -1,9 +1,10 @@
-import api from './api'; // Твоята централизирана инстанция
 import { AxiosError } from 'axios';
+
 import type { UpdateUserData, User } from '../types/users';
 import type { ApiError } from '../types/error';
 
-// Ако решиш да изнесеш тази функция в utils/error.ts, можеш да я импортираш оттам
+import api from './api';
+
 const handleApiError = (error: unknown, defaultMessage: string) => {
   const err = error as AxiosError<ApiError>;
   return err.response?.data?.message || defaultMessage;

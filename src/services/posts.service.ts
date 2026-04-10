@@ -1,7 +1,9 @@
-import api from './api';
 import { AxiosError } from 'axios';
+
 import type { PostsResponse, Post, UserStats } from '../types/posts';
 import type { ApiError } from '../types/error';
+
+import api from './api';
 
 const handleApiError = (error: unknown, defaultMessage: string) => {
   const err = error as AxiosError<ApiError>;

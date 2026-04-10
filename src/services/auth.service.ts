@@ -1,6 +1,8 @@
 import { AxiosError } from 'axios';
+
 import type { RegisterData, AuthResponse, LoginData, ChangePasswordData } from '../types/auth';
 import type { ApiError } from '../types/error';
+
 import api from './api';
 
 const handleApiError = (error: unknown, defaultMessage: string) => {
