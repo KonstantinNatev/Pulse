@@ -1,4 +1,4 @@
-@import '../../styles/variables';
+@use '../../styles/variables' as v;
 
 .loginContainer {
   display: flex;
@@ -11,7 +11,7 @@
     position: relative;
     top: 40px;
     left: 38px;
-    color: $text-main;
+    color: v.$text-main;
     cursor: pointer;
   }
 
@@ -47,7 +47,7 @@
       .title {
         font-size: 32px;
         font-weight: 600;
-        color: $text-main;
+        color: v.$text-main;
       }
     }
 
@@ -78,14 +78,14 @@
           width: 100%;
           padding: 18px 15px;
           padding-left: 45px;
-          background-color: $input-bg;
+          background-color: v.$input-bg;
           border: none;
           border-radius: 10px;
           font-family: inherit;
           box-shadow: 0 3px 6px rgba(0, 0, 0, 0.1);
 
           &:focus {
-            outline: 1px solid $primary-orange;
+            outline: 1px solid v.$primary-orange;
             box-shadow: 0 4px 12px rgba(255, 140, 0, 0.1);
           }
 

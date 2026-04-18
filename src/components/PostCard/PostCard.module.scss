@@ -1,9 +1,9 @@
-@import '../../styles/variables';
+@use '../../styles/variables' as v;
 
 .card {
-  background: $white;
+  background: v.$white;
   border-radius: 10px;
-  border: 1px solid $border-color;
+  border: 1px solid v.$border-color;
   padding: 12px;
   max-width: 100%;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
@@ -31,11 +31,11 @@
           font-size: 15px;
           font-weight: 600;
           margin: 0;
-          color: $text-main;
+          color: v.$text-main;
         }
         p {
           font-size: 12px;
-          color: $text-muted;
+          color: v.$text-muted;
           margin: 2px 0 0;
         }
       }
@@ -88,7 +88,7 @@
   .footer {
     margin-top: 16px;
     padding-top: 12px;
-    border-top: 1px solid $border-color;
+    border-top: 1px solid v.$border-color;
 
     .likes {
       display: flex;
@@ -109,7 +109,7 @@
         transition: all 0.2s;
 
         &.activeIcon {
-          background: $primary-orange;
+          background: v.$primary-orange;
           color: #fff;
         }
       }

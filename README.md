@@ -31,7 +31,7 @@
 2.  **Configure Environment Variables:**
     Create a `.env` file in the root directory:
     ```env
-    VITE_API_BASE_URL=[https://api.sharebook-example.com](https://api.sharebook-example.com)
+    VITE_API_BASE_URL=http://localhost:3000
     ```
 3.  **Run in Development mode:**
     ```bash

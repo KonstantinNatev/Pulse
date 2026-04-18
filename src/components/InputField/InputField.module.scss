@@ -1,4 +1,4 @@
-@import '../../styles/variables';
+@use '../../styles/variables' as v;
 
 .inputWrapper {
   width: 100%;
@@ -27,7 +27,7 @@
     outline: none;
     font-family: inherit;
     font-size: 16px;
-    color: $text-main;
+    color: v.$text-main;
 
     &::placeholder {
       color: #999;
