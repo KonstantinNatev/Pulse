@@ -1,13 +1,10 @@
-import { AxiosError } from 'axios';
-
 import type { UpdateUserData, User } from '../types/users';
-import type { ApiError } from '../types/error';
 
 import api from './api';
 
 const handleApiError = (error: unknown, defaultMessage: string) => {
-  const err = error as AxiosError<ApiError>;
-  return err.response?.data?.message || defaultMessage;
+  const err = error as string;
+  return new Error(err || defaultMessage);
 };
 
 export const getUser = async (): Promise<User> => {
@@ -31,8 +28,7 @@ export const updateUser = async (data: UpdateUserData): Promise<User> => {
     // const BASE_URL = `${import.meta.env.VITE_API_BASE_URL}/api/users/me`;
     const response = await api.put<User>('/api/users/me', formData);
     return response.data;
-  } catch (error: unknown) {
-    const err = error as AxiosError<ApiError>;
-    throw err.response?.data?.message || 'Update user details failed';
+  } catch (error) {
+    throw handleApiError(error, 'Update user details failed');
   }
 };

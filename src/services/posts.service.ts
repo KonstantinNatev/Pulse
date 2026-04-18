@@ -1,13 +1,10 @@
-import { AxiosError } from 'axios';
-
 import type { PostsResponse, Post, UserStats } from '../types/posts';
-import type { ApiError } from '../types/error';
 
 import api from './api';
 
 const handleApiError = (error: unknown, defaultMessage: string) => {
-  const err = error as AxiosError<ApiError>;
-  return err.response?.data?.message || defaultMessage;
+  const err = error as string;
+  return new Error(err || defaultMessage);
 };
 
 export const getPosts = async (limit: number, offset: number): Promise<PostsResponse> => {

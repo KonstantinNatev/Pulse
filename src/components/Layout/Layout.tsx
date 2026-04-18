@@ -1,12 +1,14 @@
 import { useContext, useState } from 'react';
 import { Outlet, useNavigate } from 'react-router-dom';
 import { ChevronDown, LogOut, MoreHorizontal, UserCircle } from 'lucide-react';
+import { ErrorBoundary } from 'react-error-boundary';
 
 import { AppContext } from '../../context/AppContext';
 import { logout } from '../../services/auth.service';
 import { useBreakpoint } from '../../hooks/useBreakpoint';
 
 import { EditProfileModal } from '../EditProfileModal/EditProfileModal';
+import { ErrorFallback } from '../ErrorFallback/ErrorFallback';
 
 import styles from './Layout.module.scss';
 import defaultUserIcon from '../../assets/user-icon.svg';
@@ -95,7 +97,17 @@ export const Layout = () => {
       {/* Main content area using Outlet for nested routing */}
       <main className={styles.mainContent}>
         <div className={styles.innerContainer}>
-          <Outlet />
+          <ErrorBoundary FallbackComponent={ErrorFallback}>
+            <Outlet />
+            {/* Global Edit Profile Modal controlled via AppContext */}
+            {isEditModalOpen && user && (
+              <EditProfileModal
+                user={user}
+                onClose={() => setIsEditModalOpen(false)}
+                onUpdate={refreshUser}
+              />
+            )}
+          </ErrorBoundary>
         </div>
       </main>
 
@@ -103,15 +115,6 @@ export const Layout = () => {
         Copyright 2026 Waracle Ltd. All rights reserved. No part of this site may be reproduced
         without our written permission.
       </footer>
-
-      {/* Global Edit Profile Modal controlled via AppContext */}
-      {isEditModalOpen && user && (
-        <EditProfileModal
-          user={user}
-          onClose={() => setIsEditModalOpen(false)}
-          onUpdate={refreshUser}
-        />
-      )}
     </div>
   );
 };

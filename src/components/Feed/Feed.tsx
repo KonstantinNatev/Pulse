@@ -15,12 +15,14 @@ import { CreatePostSkeleton } from '../Skeleton/CreatePostSkeleton';
 import { ProfileSkeleton } from '../Skeleton/ProfileSkeleton';
 
 import styles from './Feed.module.scss';
+import { useErrorBoundary } from 'react-error-boundary';
 
 const ITEMS_LIMIT = 10;
 
 export const Feed = () => {
   const { refreshUser } = useContext(AppContext);
   const breakpoint = useBreakpoint();
+  const { showBoundary } = useErrorBoundary();
 
   const [posts, setPosts] = useState<Post[]>([]);
   const [page, setPage] = useState(1);
@@ -45,6 +47,7 @@ export const Feed = () => {
       setHasMore(data.pagination.hasMore);
     } catch (err) {
       console.error('Error fetching posts:', err);
+      showBoundary(err);
     } finally {
       setIsLoading(false);
       setIsMoreLoading(false);

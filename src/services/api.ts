@@ -28,11 +28,16 @@ api.interceptors.response.use(
 
       if (!window.location.pathname.includes('/login')) {
         window.location.href = '/login';
-      }
+      } 
     }
+
+    console.warn('INTERCEPTOR', error);
 
     const message =
       error.response?.data?.message || error.message || 'An unexpected error occurred';
+
+    console.warn('INTERCEPTOR 22222', message);
+
     return Promise.reject(message);
   }
 );

@@ -1,13 +1,10 @@
-import { AxiosError } from 'axios';
-
 import type { RegisterData, AuthResponse, LoginData, ChangePasswordData } from '../types/auth';
-import type { ApiError } from '../types/error';
 
 import api from './api';
 
 const handleApiError = (error: unknown, defaultMessage: string) => {
-  const err = error as AxiosError<ApiError>;
-  throw err.response?.data?.message || defaultMessage;
+  const err = error as string;
+  return new Error(err || defaultMessage);
 };
 
 export const registerUser = async (data: RegisterData): Promise<AuthResponse> => {

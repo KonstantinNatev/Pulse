@@ -3,6 +3,7 @@ import { Camera } from 'lucide-react';
 
 import { updateUser } from '../../services/users.services';
 import { useBreakpoint } from '../../hooks/useBreakpoint';
+import { useErrorBoundary } from 'react-error-boundary';
 
 import type { User, UpdateUserData } from '../../types/users';
 
@@ -20,6 +21,7 @@ interface EditProfileModalProps {
 
 export const EditProfileModal = ({ user, onClose, onUpdate }: EditProfileModalProps) => {
   const breakpoint = useBreakpoint();
+  const { showBoundary } = useErrorBoundary();
 
   const [formData, setFormData] = useState<UpdateUserData>({
     first_name: user.first_name,
@@ -60,6 +62,7 @@ export const EditProfileModal = ({ user, onClose, onUpdate }: EditProfileModalPr
       onClose();
     } catch (err) {
       console.error('Update failed', err);
+      showBoundary(err);
     } finally {
       setIsLoading(false);
     }

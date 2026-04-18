@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState, type ChangeEvent } from 'react';
 import DOMPurify from 'dompurify';
+import { useErrorBoundary } from 'react-error-boundary';
 
 import { createPost } from '../../services/posts.service';
 import { useBreakpoint } from '../../hooks/useBreakpoint';
@@ -16,6 +17,7 @@ interface CreatePostProps {
 
 export const CreatePost = ({ onPostCreated, isOpen, onClose }: CreatePostProps) => {
   const breakpoint = useBreakpoint();
+  const { showBoundary } = useErrorBoundary();
 
   const [content, setContent] = useState('');
   const [isLoading, setIsLoading] = useState(false);
@@ -43,6 +45,7 @@ export const CreatePost = ({ onPostCreated, isOpen, onClose }: CreatePostProps) 
       }
     } catch (error) {
       console.error('Failed to create post:', error);
+      showBoundary(error);
     } finally {
       setIsLoading(false);
 
