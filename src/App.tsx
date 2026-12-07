@@ -10,6 +10,7 @@ import { Register } from './components/Register/Register';
 import { Login } from './components/Login/Login';
 import { Feed } from './components/Feed/Feed';
 import { NotFound } from './components/NotFound/NotFound';
+import { PWAPrompt } from './components/PWAPrompt/PWAPrompt';
 
 import './App.css';
 
@@ -37,6 +38,7 @@ function App() {
           </Route>
         </Routes>
       </BrowserRouter>
+      <PWAPrompt />
     </AppProvider>
   );
 }

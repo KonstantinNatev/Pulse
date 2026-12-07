@@ -1,28 +1,50 @@
 @use '../../styles/variables' as v;
 
+/*
+ * Page frame – CSS Grid with named areas
+ *
+ * ┌──────────────────────────┐
+ * │ header         (auto)    │  sticky
+ * │ banner         (auto)    │  only when offline (PWA)
+ * │ main           (1fr)     │  takes all free height
+ * │ footer         (auto)    │  always at the bottom
+ * └──────────────────────────┘
+ *
+ * The decorative rectangles and the modals are `position: fixed`,
+ * so they are outside the grid flow.
+ */
 .wrapper {
   width: 100%;
   min-height: 100vh;
   background-color: v.$bg-body;
   position: relative;
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto auto 1fr auto;
+  grid-template-areas:
+    'header'
+    'banner'
+    'main'
+    'footer';
 
   header {
+    grid-area: header;
     height: 60px;
     background: white;
     display: flex;
     justify-content: center;
     align-items: center;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    box-shadow: 0 1px 0 v.$border-color;
     position: sticky;
     top: 0;
     z-index: 100;
 
+    // Logo on the left, user menu on the right
     .headerContent {
       width: 100%;
       max-width: 1440px;
-      display: flex;
+      display: grid;
+      grid-template-columns: minmax(0, 270px) auto;
       justify-content: space-between;
       align-items: center;
       padding-right: 20px;
@@ -30,11 +52,45 @@
     }
   }
 
+  .offlineBanner {
+    grid-area: banner;
+    position: sticky;
+    top: 60px;
+    z-index: 99;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 8px 16px;
+    font-size: 13px;
+    color: v.$white;
+    background-color: v.$btn-cancel;
+  }
+
+  // Logo: mark + wordmark (real text, so it uses the app font)
   .logo {
-    max-width: 270px;
-    width: 100%;
-    height: 40px;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0;
+    margin-left: 24px;
+    border: none;
+    background: none;
     cursor: pointer;
+    font: inherit;
+
+    .logoMark {
+      width: 36px;
+      height: 36px;
+    }
+
+    .logoText {
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      color: v.$text-main;
+      line-height: 1;
+    }
   }
 
   .userSection {
@@ -109,27 +165,24 @@
   }
 
   .mainContent {
-    flex: 1;
-    width: 100%;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
+    grid-area: main;
+    display: grid;
+    justify-items: center;
     position: relative;
     z-index: 1;
 
+    // Pages are centred vertically on desktop (welcome / login / register)
     .innerContainer {
       width: 100%;
       max-width: 1440px;
-      height: 100%;
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      align-content: center;
     }
   }
 
   .footer {
+    grid-area: footer;
     text-align: left;
     padding: 24px;
     font-size: 12px;
@@ -148,15 +201,25 @@
       padding: 0 16px;
       background: white;
 
+      // Three columns: empty | logo | menu – the logo is centred by the grid
       .headerContent {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
+        grid-template-columns: 1fr auto 1fr;
+        justify-content: stretch;
+        padding-right: 0;
+
+        .userSection {
+          justify-self: end;
+        }
       }
     }
 
     .userSection {
       top: 6px;
+    }
+
+    .offlineBanner {
+      top: 55px;
+      z-index: 1000;
     }
 
     .mobileOverlay {
@@ -186,10 +249,17 @@
     }
 
     .logo {
-      height: 28px;
-      position: absolute;
-      left: 50%;
-      transform: translateX(-50%);
+      margin-left: 0;
+      gap: 8px;
+
+      .logoMark {
+        width: 28px;
+        height: 28px;
+      }
+
+      .logoText {
+        font-size: 22px;
+      }
     }
 
     .topRectangle {
@@ -202,7 +272,7 @@
 
     .mainContent {
       .innerContainer {
-        justify-content: flex-start;
+        align-content: start;
       }
     }
 

@@ -71,8 +71,8 @@
             color: v.$text-placeholder;
           }
           &:focus {
-            outline: 1px solid v.$primary-orange;
-            box-shadow: 0 4px 12px rgba(255, 140, 0, 0.1);
+            outline: 1px solid v.$primary;
+            box-shadow: v.$focus-ring;
           }
         }
       }
@@ -131,7 +131,7 @@
             padding-left: 42px;
             font-size: 15px;
             border-radius: 15px;
-            background-color: #ececec;
+            background-color: v.$input-bg;
 
             &.withoutIcon {
               padding-left: 15px;

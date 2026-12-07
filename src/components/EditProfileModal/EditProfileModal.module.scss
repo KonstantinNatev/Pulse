@@ -1,3 +1,5 @@
+@use '../../styles/variables' as v;
+
 .overlay {
   position: fixed;
   inset: 0;
@@ -8,7 +10,7 @@
   z-index: 1000;
   backdrop-filter: blur(2px);
 
-  // Контейнерът на модала
+  // Modal container
   .modal {
     background: white;
     width: 100%;
@@ -21,18 +23,29 @@
       font-size: 24px;
       font-weight: 700;
       margin-bottom: 32px;
-      color: #1a1a1a;
+      color: v.$text-main;
     }
 
+    /*
+     * Avatar + form – CSS Grid
+     *
+     * ┌────────┬────────────┬────────────┐
+     * │        │ First name │ Last name  │   label above input
+     * │ avatar ├──────┬─────┴────────────┤
+     * │        │ Pos. │ input            │   label | input
+     * │        ├──────┼──────────────────┤
+     * │        │ Comp.│ input            │
+     * └────────┴──────┴──────────────────┘
+     */
     .mainContent {
-      display: flex;
+      display: grid;
+      grid-template-columns: 110px minmax(0, 1fr);
+      align-items: start;
       gap: 32px;
       margin-bottom: 32px;
     }
 
     .avatarContainer {
-      flex-shrink: 0;
-
       .avatarWrapper {
         position: relative;
         width: 110px;
@@ -54,9 +67,8 @@
           border-radius: 50%;
           width: 32px;
           height: 32px;
-          display: flex;
-          align-items: center;
-          justify-content: center;
+          display: grid;
+          place-items: center;
           cursor: pointer;
           box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
 
@@ -68,52 +80,38 @@
     }
 
     .fieldsContainer {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 20px;
 
+      // The row wrapper disappears from the layout, so the first and last
+      // name fields become direct grid items – one per column.
       .row {
-        display: flex;
-        gap: 20px;
-
-        .field {
-          flex-direction: column;
-          align-items: flex-start;
-          gap: 8px;
-          width: 100%;
-
-          label {
-            width: auto;
-          }
-        }
+        display: contents;
       }
 
       .field {
-        display: flex;
-        align-items: center;
-        gap: 16px;
+        display: grid;
+        gap: 8px;
 
         label {
-          width: 100px;
           font-size: 16px;
           font-weight: 700;
-          color: #1a1a1a;
+          color: v.$text-main;
         }
 
         input {
-          flex: 1;
           padding: 14px 20px;
           border: none;
           border-radius: 12px;
-          background: #e9ecef;
+          background: v.$input-bg;
           font-size: 16px;
-          color: #495057;
+          color: v.$text-muted;
           transition: all 0.2s;
 
           &:focus {
             outline: none;
-            background: #dee2e6;
+            background: v.$primary-soft;
           }
 
           &:disabled {
@@ -121,6 +119,14 @@
             opacity: 0.7;
           }
         }
+      }
+
+      // Position / Company span both columns, label on the left
+      .fullWidth {
+        grid-column: 1 / -1;
+        grid-template-columns: 100px minmax(0, 1fr);
+        align-items: center;
+        gap: 16px;
       }
     }
 
@@ -132,7 +138,7 @@
       margin-top: 8px;
 
       .cancelBtn {
-        background: #6c757d;
+        background: v.$btn-cancel;
         color: white;
         border: none;
         padding: 10px 24px;
@@ -141,7 +147,7 @@
         cursor: pointer;
 
         &:hover {
-          background: #5a6268;
+          background: #4b5563;
         }
       }
     }
@@ -167,43 +173,39 @@
       }
 
       .mainContent {
-        flex-direction: column;
+        grid-template-columns: minmax(0, 1fr);
         gap: 24px;
       }
 
       .avatarContainer {
-        display: flex;
-        justify-content: center;
+        justify-self: center;
       }
 
+      /*
+       * Mobile: one shared two-column grid for ALL fields.
+       * Every field uses `display: contents`, so its label lands in column 1
+       * and its input in column 2 – the labels line up automatically
+       * (previously a hard-coded `width: 85px`).
+       */
       .fieldsContainer {
-        gap: 16px;
+        grid-template-columns: max-content minmax(0, 1fr);
+        align-items: center;
+        gap: 16px 12px;
 
-        .row {
-          flex-direction: column; // Редовете (First/Last name) остават един под друг
-          gap: 16px;
-        }
-
-        .field {
-          flex-direction: row; // Етикетът и инпутът са на един ред
-          align-items: center;
-          gap: 12px;
+        .field,
+        .fullWidth {
+          display: contents;
 
           label {
-            width: 85px; // Фиксирана ширина за перфектно подравняване
             font-size: 14px;
-            margin-bottom: 0;
-            text-align: left;
           }
 
           input {
-            flex: 1;
-            width: auto;
             padding: 10px 14px;
             border-radius: 12px;
             font-size: 14px;
-            background: #e9ecef;
-            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.05); // Лека вътрешна сянка
+            background: v.$input-bg;
+            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.05);
           }
         }
       }

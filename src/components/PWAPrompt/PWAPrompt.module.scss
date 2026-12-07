@@ -1,0 +1,37 @@
+@use '../../styles/variables' as v;
+
+.toast {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 2000;
+  max-width: 340px;
+  padding: 16px;
+  background-color: v.$card-bg;
+  border-left: 4px solid v.$primary;
+  border-radius: v.$border-radius-md;
+  box-shadow: v.$shadow-modal;
+  box-sizing: border-box;
+
+  .message {
+    margin: 0 0 12px;
+    font-size: 14px;
+    color: v.$text-main;
+  }
+
+  .actions {
+    display: flex;
+    gap: 8px;
+
+    button {
+      min-width: 0;
+      padding: 8px 16px;
+      font-size: 14px;
+    }
+  }
+
+  @media (max-width: 480px) {
+    left: 16px;
+    max-width: none;
+  }
+}

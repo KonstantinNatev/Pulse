@@ -1,3 +1,5 @@
+@use '../../styles/variables' as v;
+
 .container {
   display: flex;
   align-items: center;
@@ -11,18 +13,18 @@
     h1 {
       font-size: 128px;
       margin: 0;
-      color: #ff8c00;
+      color: v.$primary;
       line-height: 1;
     }
 
     h2 {
       font-size: 32px;
-      color: #333;
+      color: v.$text-main;
       margin-bottom: 16px;
     }
 
     p {
-      color: #666;
+      color: v.$text-muted;
       margin-bottom: 32px;
       line-height: 1.6;
     }

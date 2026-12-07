@@ -35,6 +35,11 @@ export const logout = async (): Promise<void> => {
   } finally {
     // Always we need to remove the token even the server throw error
     localStorage.removeItem('token');
+    // Drop cached API responses (PWA offline cache) so the next user on this
+    // device cannot see the previous user's data while offline
+    if ('caches' in window) {
+      await caches.delete('api-cache');
+    }
   }
 };
 

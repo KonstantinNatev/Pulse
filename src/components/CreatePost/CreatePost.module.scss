@@ -3,10 +3,10 @@
 .container {
   width: 100%;
   background: v.$white;
-  border-radius: 10px;
+  border-radius: v.$radius-card;
   border: 1px solid v.$border-color;
   overflow: hidden;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  box-shadow: v.$shadow-card;
 
   textarea {
     width: 97%;

@@ -1,18 +1,20 @@
 import { useContext, useState } from 'react';
 import { Outlet, useNavigate } from 'react-router-dom';
-import { ChevronDown, LogOut, MoreHorizontal, UserCircle } from 'lucide-react';
+import { ChevronDown, Download, LogOut, MoreHorizontal, UserCircle, WifiOff } from 'lucide-react';
 import { ErrorBoundary } from 'react-error-boundary';
 
 import { AppContext } from '../../context/AppContext';
 import { logout } from '../../services/auth.service';
 import { useBreakpoint } from '../../hooks/useBreakpoint';
+import { useOnlineStatus } from '../../hooks/useOnlineStatus';
+import { useInstallPrompt } from '../../hooks/useInstallPrompt';
 
 import { EditProfileModal } from '../EditProfileModal/EditProfileModal';
 import { ErrorFallback } from '../ErrorFallback/ErrorFallback';
 
 import styles from './Layout.module.scss';
 import defaultUserIcon from '../../assets/user-icon.svg';
-import logo from '../../assets/logo.svg';
+import logoMark from '../../assets/logo-mark.svg';
 import topRectangle from '../../assets/top-rectangle.svg';
 import bottomRectangle from '../../assets/bottom-rectangle.svg';
 
@@ -21,6 +23,8 @@ export const Layout = () => {
     useContext(AppContext);
   const breakpoint = useBreakpoint();
   const navigate = useNavigate();
+  const isOnline = useOnlineStatus();
+  const { canInstall, promptInstall } = useInstallPrompt();
 
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
@@ -45,12 +49,10 @@ export const Layout = () => {
         <div className={styles.headerContent}>
           {isMobile && <div className={styles.placeholder} />}
 
-          <img
-            className={styles.logo}
-            src={logo}
-            alt="Sharebook"
-            onClick={() => navigate('/feed')}
-          />
+          <button type="button" className={styles.logo} onClick={() => navigate('/feed')}>
+            <img className={styles.logoMark} src={logoMark} alt="" />
+            <span className={styles.logoText}>pulse</span>
+          </button>
 
           {user && (
             <div className={styles.userSection}>
@@ -79,6 +81,17 @@ export const Layout = () => {
                       <span>Edit profile</span>
                       <UserCircle size={18} />
                     </button>
+                    {canInstall && (
+                      <button
+                        onClick={() => {
+                          promptInstall();
+                          setIsMenuOpen(false);
+                        }}
+                      >
+                        <span>Install app</span>
+                        <Download size={18} />
+                      </button>
+                    )}
                     <button onClick={handleLogout} className={styles.logoutBtn}>
                       <span>Log out</span>
                       <LogOut size={18} />
@@ -90,6 +103,14 @@ export const Layout = () => {
           )}
         </div>
       </header>
+
+      {/* Shown while the device is offline (PWA serves cached data) */}
+      {!isOnline && (
+        <div className={styles.offlineBanner} role="status">
+          <WifiOff size={16} />
+          <span>You are offline – showing cached content.</span>
+        </div>
+      )}
 
       <img src={topRectangle} alt="" className={styles.topRectangle} />
       <img src={bottomRectangle} alt="" className={styles.bottomRectangle} />
@@ -112,8 +133,7 @@ export const Layout = () => {
       </main>
 
       <footer className={styles.footer}>
-        Copyright 2026 Waracle Ltd. All rights reserved. No part of this site may be reproduced
-        without our written permission.
+        © 2026 Pulse. Share what you are working on with your network.
       </footer>
     </div>
   );

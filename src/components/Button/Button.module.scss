@@ -15,12 +15,12 @@
 
 .primary {
   @extend %btn-base;
-  background-color: v.$primary-orange;
+  background-color: v.$primary;
   color: v.$white;
   border: none;
 
   &:hover {
-    background-color: v.$primary-orange-hover;
+    background-color: v.$primary-hover;
   }
 
   &:active {
@@ -30,9 +30,9 @@
 
 .secondary {
   @extend %btn-base;
-  background-color: #e5e5e5;
-  color: v.$primary-orange;
-  border: 2px solid v.$primary-orange;
+  background-color: v.$primary-soft;
+  color: v.$primary;
+  border: 2px solid v.$primary;
 
   &:hover {
     background-color: v.$white;

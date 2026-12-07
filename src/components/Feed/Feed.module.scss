@@ -1,49 +1,81 @@
 @use '../../styles/variables' as v;
 
+/*
+ * Feed page layout – CSS Grid
+ *
+ * Desktop:                         Mobile:
+ * ┌─────────┬──────────────────┐   ┌──────────────────┐
+ * │ profile │ feed             │   │ feed             │
+ * │ (216px) │ (max 600px)      │   │ (100%)           │
+ * └─────────┴──────────────────┘   └──────────────────┘
+ *
+ * The two columns are centred together with `justify-content: center`.
+ * `minmax(0, 600px)` lets the feed column shrink on narrow screens without
+ * overflowing, which the old flex layout needed `flex: 1` + `max-width` for.
+ */
 .feedLayout {
-  display: flex;
+  display: grid;
+  grid-template-columns: 216px minmax(0, 600px);
+  grid-template-areas: 'profile feed';
   justify-content: center;
+  align-items: start;
+  column-gap: 20px;
   position: relative;
   z-index: 1;
   width: 100%;
-  gap: 20px;
   padding: 0 20px;
   box-sizing: border-box;
 
   .leftCol {
+    grid-area: profile;
     position: sticky;
     top: 80px;
-    height: fit-content;
   }
 
+  /*
+   * Feed column – a nested grid with three named rows.
+   * The middle row is `1fr`, so it takes the free height and the
+   * "Load more" button always sits at the bottom of the screen
+   * (previously done with `margin: auto auto 0 auto`).
+   */
   .mainCol {
-    flex: 1;
-    max-width: 600px;
-    display: flex;
-    flex-direction: column;
-    gap: 24px;
+    grid-area: feed;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    grid-template-areas:
+      'create'
+      'posts'
+      'more';
+    row-gap: 24px;
     padding: 21px 0;
-    // this is need to fix the load more button in down side of the screen
     min-height: calc(100vh - 110px);
     box-sizing: border-box;
 
     .postsContainer {
-      display: flex;
-      flex-direction: column;
+      grid-area: posts;
+      display: grid;
+      align-content: start;
       gap: 12px;
     }
 
     .loadMoreBtn {
-      margin: auto auto 0 auto;
+      grid-area: more;
+      justify-self: center;
     }
   }
 
   &.mobile {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: 'feed';
     padding: 10px 0;
 
     .mainCol {
-      max-width: 100%;
-      gap: 22px;
+      // On mobile the "create post" box is a full-screen overlay, so it has no row here
+      grid-template-rows: 1fr auto;
+      grid-template-areas:
+        'posts'
+        'more';
+      row-gap: 22px;
       padding: 0;
 
       .postsContainer {
@@ -59,7 +91,7 @@
       right: 30px;
       width: 65px;
       height: 65px;
-      background-color: v.$primary-orange;
+      background-color: v.$primary;
       color: white;
       border-radius: 50%;
       border: none;

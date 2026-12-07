@@ -2,11 +2,11 @@
 
 .card {
   background: v.$white;
-  border-radius: 10px;
+  border-radius: v.$radius-card;
   border: 1px solid v.$border-color;
   padding: 12px;
   max-width: 100%;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  box-shadow: v.$shadow-card;
 
   .header {
     display: flex;
@@ -109,7 +109,7 @@
         transition: all 0.2s;
 
         &.activeIcon {
-          background: v.$primary-orange;
+          background: v.$primary;
           color: #fff;
         }
       }
@@ -122,7 +122,7 @@
 
       &:hover {
         .iconCircle:not(.activeIcon) {
-          background: #e8e8e8;
+          background: v.$primary-soft;
         }
       }
     }

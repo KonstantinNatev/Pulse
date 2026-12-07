@@ -2,9 +2,9 @@
 
 .postSkeleton {
   background: white;
-  border-radius: 8px;
+  border-radius: v.$radius-card;
   padding: 16px;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  box-shadow: v.$shadow-card;
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -51,9 +51,9 @@
 .createPostSkeleton {
   width: 100%;
   background: white;
-  border-radius: 10px; // Като в дизайна
+  border-radius: v.$radius-card;
   border: 1px solid v.$border-color;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  box-shadow: v.$shadow-card;
   overflow: hidden;
   display: flex;
   flex-direction: column;
@@ -94,8 +94,8 @@
 
 .profileSkeleton {
   background: white;
-  border-radius: 10px;
-  width: 216px; // Същата ширина като оригинала
+  border-radius: v.$radius-card;
+  width: 216px; // Same width as the original
   border: 1px solid v.$border-color;
   overflow: hidden;
 
